@@ -1,0 +1,1671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Harvest Nation | Smart Farmer Network</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --green-900:#0a2318;--green-800:#0f3d28;--green-700:#1a5c3a;--green-600:#237a4b;
+            --green-500:#2fa05f;--green-400:#4cc97d;--green-300:#7adea3;--green-200:#b2f0ca;--green-100:#e0faea;
+            --earth-700:#5c3d1e;--earth-500:#a0672e;--earth-200:#f5e0c4;
+            --gold:#f5c842;--gold-dim:#e0a820;--cream:#f9f5ed;
+            --text-primary:#0a2318;--text-secondary:#3a6150;--text-muted:#6b8c78;
+            --border:rgba(42,100,70,0.15);--card-border:rgba(79,176,119,0.2);
+            --shadow-sm:0 2px 8px rgba(10,35,24,0.06);--shadow-md:0 8px 24px rgba(10,35,24,0.10);
+            --r-sm:12px;--r-md:20px;--r-lg:28px;--r-xl:40px;
+        }
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text-primary);line-height:1.6;overflow-x:hidden}
+        body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:9998;opacity:0.4}
+        ::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--green-300);border-radius:99px}
+
+        /* ── ONBOARDING ── */
+        .ob-overlay{position:fixed;inset:0;z-index:1000;background:var(--green-900);display:flex;align-items:center;justify-content:center;overflow-y:auto;padding:24px}
+        .ob-bg{position:absolute;inset:0;overflow:hidden}
+        .blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:0.18}
+        .b1{width:600px;height:600px;background:var(--green-500);top:-200px;left:-200px;animation:bF 12s ease-in-out infinite}
+        .b2{width:400px;height:400px;background:var(--gold);bottom:-100px;right:-100px;animation:bF 15s ease-in-out infinite reverse}
+        .b3{width:300px;height:300px;background:var(--green-300);top:50%;left:60%;animation:bF 10s ease-in-out infinite 3s}
+        @keyframes bF{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(20px,-30px) scale(1.05)}66%{transform:translate(-15px,20px) scale(0.97)}}
+        @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(1.3)}}
+        @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+        @keyframes feedIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+        @keyframes spin{to{transform:rotate(360deg)}}
+
+        .ob-layout{position:relative;z-index:2;display:grid;grid-template-columns:1fr 480px;gap:60px;max-width:1050px;width:100%;align-items:center;margin:auto}
+        .ob-hero{color:white;padding:20px}
+        .logo-mark{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);padding:8px 18px;border-radius:99px;font-size:0.8rem;font-weight:500;letter-spacing:0.05em;text-transform:uppercase;margin-bottom:32px;backdrop-filter:blur(10px)}
+        .logo-mark .dot{width:8px;height:8px;background:var(--green-400);border-radius:50%;animation:pulse 2s ease-in-out infinite}
+        .ob-hero h1{font-family:'Syne',sans-serif;font-size:clamp(2.5rem,5vw,4rem);font-weight:800;line-height:1.05;margin-bottom:20px;letter-spacing:-0.02em}
+        .ob-hero h1 span{color:var(--green-400)}
+        .ob-hero>p{font-size:1.05rem;color:rgba(255,255,255,0.65);line-height:1.7;margin-bottom:36px;max-width:420px}
+        .pillars{display:flex;flex-direction:column;gap:14px}
+        .pillar{display:flex;align-items:flex-start;gap:14px;padding:14px 18px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:var(--r-md);backdrop-filter:blur(10px);transition:all 0.3s}
+        .pillar:hover{background:rgba(255,255,255,0.1);border-color:rgba(79,201,125,0.3);transform:translateX(4px)}
+        .p-icon{width:40px;height:40px;background:linear-gradient(135deg,var(--green-600),var(--green-500));border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1rem}
+        .pillar h4{font-family:'Syne',sans-serif;font-size:0.9rem;font-weight:700;color:white;margin-bottom:2px}
+        .pillar p{font-size:0.78rem;color:rgba(255,255,255,0.5);margin:0;line-height:1.4}
+
+        .ob-card{background:rgba(255,255,255,0.96);border-radius:var(--r-xl);padding:36px;box-shadow:0 30px 80px rgba(0,0,0,0.4),0 0 0 1px rgba(255,255,255,0.1);max-height:90vh;overflow-y:auto}
+        .ob-card h2{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:700;color:var(--green-800);margin-bottom:4px}
+        .ob-card .sub{font-size:0.85rem;color:var(--text-muted);margin-bottom:24px}
+
+        .fg{margin-bottom:18px}
+        .fg label{font-size:0.82rem;font-weight:600;color:var(--text-secondary);display:block;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.05em}
+        select,input[type="text"],input[type="tel"]{width:100%;padding:11px 16px;border-radius:var(--r-md);border:1.5px solid var(--border);font-family:'DM Sans',sans-serif;font-size:0.93rem;background:var(--cream);color:var(--text-primary);transition:all 0.2s;appearance:none}
+        select:focus,input:focus{outline:none;border-color:var(--green-500);background:white;box-shadow:0 0 0 3px rgba(47,160,95,0.12)}
+        .rg{display:flex;gap:10px;flex-wrap:wrap}
+        .ro{flex:1;min-width:130px}
+        .ro input[type="radio"]{display:none}
+        .ro label{display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--cream);border:1.5px solid var(--border);border-radius:var(--r-md);cursor:pointer;font-size:0.83rem;font-weight:500;text-transform:none;letter-spacing:0;transition:all 0.2s;color:var(--text-secondary)}
+        .ro input:checked+label{background:var(--green-100);border-color:var(--green-500);color:var(--green-800)}
+        .sms-box{background:var(--green-100);border:1.5px solid var(--green-200);border-radius:var(--r-md);padding:14px 16px;margin:18px 0}
+        .sms-row{display:flex;align-items:center;gap:10px}
+        .tog{position:relative;width:44px;height:24px;flex-shrink:0}
+        .tog input{display:none}
+        .trk{position:absolute;inset:0;background:#c8d8c8;border-radius:99px;cursor:pointer;transition:all 0.25s}
+        .trk::after{content:'';position:absolute;width:18px;height:18px;background:white;border-radius:50%;top:3px;left:3px;transition:all 0.25s;box-shadow:0 1px 4px rgba(0,0,0,0.2)}
+        .tog input:checked+.trk{background:var(--green-500)}
+        .tog input:checked+.trk::after{left:23px}
+        .sms-lbl{font-size:0.88rem;font-weight:600;color:var(--green-800)}
+        .phi{display:none;margin-top:12px}
+        .phi.on{display:block}
+        .pbtn{width:100%;background:linear-gradient(135deg,var(--green-700),var(--green-600));color:white;border:none;padding:14px 24px;border-radius:var(--r-xl);font-family:'Syne',sans-serif;font-weight:700;font-size:0.95rem;cursor:pointer;transition:all 0.25s;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:22px;box-shadow:0 4px 16px rgba(35,122,75,0.35)}
+        .pbtn:hover:not(:disabled){background:linear-gradient(135deg,var(--green-800),var(--green-700));transform:translateY(-2px);box-shadow:0 8px 24px rgba(35,122,75,0.45)}
+        .pbtn:disabled{opacity:0.55;cursor:not-allowed;transform:none}
+        .pbtn .arr{transition:transform 0.2s}
+        .pbtn:hover:not(:disabled) .arr{transform:translateX(4px)}
+
+        /* ── APP ── */
+        .aw{max-width:1400px;margin:0 auto;padding:24px 28px 100px;min-height:100vh}
+
+        /* ── HEADER ── */
+        .hdr{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;margin-bottom:24px;padding:16px 24px;background:white;border-radius:var(--r-lg);border:1px solid var(--border);box-shadow:var(--shadow-sm)}
+        .lgr{display:flex;align-items:center;gap:14px}
+        .l-icon{width:44px;height:44px;background:linear-gradient(135deg,var(--green-700),var(--green-500));border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+        .l-text h1{font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:800;color:var(--green-800);letter-spacing:-0.02em;line-height:1}
+        .l-text p{font-size:0.72rem;color:var(--text-muted);margin-top:2px}
+        .hdr-r{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+        .fbadge{display:flex;align-items:center;gap:8px;padding:8px 14px;background:var(--green-100);border-radius:var(--r-xl);border:1px solid var(--green-200)}
+        .fbadge .farmer-name{font-size:0.88rem;font-weight:600;color:var(--green-800)}
+        .fbadge .nm{font-size:0.88rem;font-weight:600;color:var(--green-800);background:none;padding:0;border-radius:0;position:static;overflow:visible}
+        .fbadge .nm::before{display:none}
+        .fbadge .pt{font-size:0.73rem;color:var(--text-muted)}
+        .pill{font-size:0.7rem;font-weight:600;padding:4px 10px;border-radius:99px;letter-spacing:0.03em;text-transform:uppercase}
+        .p-iot{background:linear-gradient(135deg,var(--green-700),var(--green-600));color:white}
+        .p-non{background:var(--earth-200);color:var(--earth-700)}
+        .p-sms{background:linear-gradient(135deg,#1e40af,#3b82f6);color:white}
+        .btn-out{background:white;border:1.5px solid var(--border);padding:8px 16px;border-radius:var(--r-xl);font-size:0.82rem;font-weight:600;color:var(--text-secondary);cursor:pointer;transition:all 0.2s;display:flex;align-items:center;gap:6px}
+        .btn-out:hover{border-color:#ef4444;color:#ef4444;background:#fff5f5}
+
+        /* ── STATUS BAR ── */
+        .sb{display:flex;align-items:center;gap:20px;padding:12px 20px;background:var(--green-900);border-radius:var(--r-md);margin-bottom:28px;flex-wrap:wrap}
+        .si{display:flex;align-items:center;gap:8px;font-size:0.78rem;color:rgba(255,255,255,0.7)}
+        .sdot{width:7px;height:7px;border-radius:50%;background:var(--green-400);animation:pulse 2s ease-in-out infinite;flex-shrink:0}
+        .si strong{color:white}
+        .sdiv{width:1px;height:18px;background:rgba(255,255,255,0.1)}
+
+        /* ── GRID ── */
+        .dg{display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
+        .card{background:rgba(255,255,255,0.9);border-radius:var(--r-lg);padding:22px 24px;border:1px solid var(--card-border);box-shadow:var(--shadow-sm);backdrop-filter:blur(12px)}
+        .card{animation:fadeUp 0.4s ease both}
+        .card:nth-child(1){animation-delay:0.05s}.card:nth-child(2){animation-delay:0.1s}.card:nth-child(3){animation-delay:0.15s}.card:nth-child(4){animation-delay:0.2s}.card:nth-child(5){animation-delay:0.25s}.card:nth-child(6){animation-delay:0.3s}.card:nth-child(7){animation-delay:0.35s}
+        .c4{grid-column:span 4}.c6{grid-column:span 6}.c8{grid-column:span 8}.c12{grid-column:span 12}
+
+        .clbl{font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--text-muted);margin-bottom:8px}
+        .ch{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+        .ci{width:38px;height:38px;border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;font-size:0.95rem;flex-shrink:0}
+        .ci.g{background:var(--green-100);color:var(--green-700)}
+        .ci.o{background:#fef9e8;color:var(--gold-dim)}
+        .ci.b{background:#e8f0fe;color:#1e40af}
+        .ci.e{background:var(--earth-200);color:var(--earth-700)}
+        .ci.p{background:#f3e8ff;color:#7c3aed}
+        .ci.sky{background:#e0f2fe;color:#0369a1}
+        .ci.m{background:linear-gradient(135deg,#173225,#27684a);color:#dbffe9}
+        .ci.h{background:#eef6ff;color:#0c5b8a}
+        .ch h3{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;color:var(--text-primary);line-height:1.2}
+
+        /* ── METRICS ── */
+        .mg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+        .mt{background:var(--cream);border:1px solid var(--border);border-radius:var(--r-md);padding:12px 14px}
+        .ml{font-size:0.7rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;font-weight:600;margin-bottom:5px}
+        .mv{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:700;color:var(--text-primary);line-height:1}
+        .mu{font-size:0.7rem;color:var(--text-muted);font-weight:400}
+        .ms{font-size:0.68rem;margin-top:4px;font-weight:500}
+        .ok{color:var(--green-600)}.wn{color:#d97706}.dn{color:#dc2626}
+
+        .sol-banner{background:linear-gradient(135deg,var(--green-800),var(--green-700));border-radius:var(--r-md);padding:16px 18px;margin-top:14px;position:relative;overflow:hidden}
+        .sol-banner::before{content:'💡';position:absolute;right:-10px;top:-10px;font-size:5rem;opacity:0.07}
+        .sol-banner .sl{font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--green-300);margin-bottom:6px}
+        .sol-banner p{font-size:0.83rem;color:rgba(255,255,255,0.88);line-height:1.55}
+
+        /* ── FEED ── */
+        .fb{display:flex;gap:8px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+        .fs{padding:7px 14px;border-radius:99px;border:1.5px solid var(--border);background:white;font-family:'DM Sans',sans-serif;font-size:0.8rem;color:var(--text-secondary);cursor:pointer;flex:1;min-width:180px}
+        .fl{max-height:360px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+        .fi{border-radius:var(--r-md);padding:12px 14px;border:1px solid var(--border);background:white;position:relative;overflow:hidden}
+        .fi::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--green-400);border-radius:0 4px 4px 0}
+        .fi.d::before{background:#ef4444}.fi.w::before{background:#f59e0b}.fi.i::before{background:#3b82f6}
+        .fp{display:flex;align-items:center;gap:6px;margin-bottom:5px}
+        .fpt{font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;background:var(--green-100);color:var(--green-700);padding:2px 8px;border-radius:99px}
+        .ft{font-size:0.68rem;color:var(--text-muted);margin-left:auto}
+        .ftx{font-size:0.84rem;color:var(--text-primary);line-height:1.5;margin-bottom:6px}
+        .fsc{display:inline-flex;align-items:center;gap:5px;background:var(--green-100);color:var(--green-700);font-size:0.7rem;font-weight:600;padding:4px 10px;border-radius:99px;border:1px solid var(--green-200);cursor:pointer;transition:all 0.2s}
+        .fsc:hover{background:var(--green-700);color:white;border-color:var(--green-700)}
+        .fse{display:none;background:var(--green-100);border-radius:var(--r-sm);padding:10px 12px;margin-top:8px;font-size:0.8rem;color:var(--green-800);line-height:1.55;border:1px solid var(--green-200)}
+        .fse.on{display:block}
+        .fi.new{animation:feedIn 0.35s ease both}
+
+        /* ── COMMUNITY CHAT ── */
+        .cm-wrap{max-height:320px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+        .cmsg{padding:10px 14px;border-radius:var(--r-md);font-size:0.84rem;line-height:1.5;max-width:88%}
+        .cmsg.me{background:var(--green-800);color:white;align-self:flex-end;border-bottom-right-radius:4px}
+        .cmsg.them{background:white;border:1px solid var(--border);color:var(--text-primary);align-self:flex-start;border-bottom-left-radius:4px}
+        .cmsg .mm{font-size:0.68rem;opacity:0.65;margin-bottom:3px}
+        .cmsg.me .mm{color:rgba(255,255,255,0.7)}
+        .ci-row{display:flex;gap:8px}
+        .ci-inp{flex:1;padding:10px 16px;border-radius:var(--r-xl);border:1.5px solid var(--border);background:var(--cream);font-family:'DM Sans',sans-serif;font-size:0.88rem;color:var(--text-primary);transition:all 0.2s}
+        .ci-inp:focus{outline:none;border-color:var(--green-500);background:white}
+        .ci-snd{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--green-700),var(--green-600));color:white;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:0.9rem;flex-shrink:0;transition:all 0.2s;box-shadow:0 2px 8px rgba(35,122,75,0.3)}
+        .ci-snd:hover{transform:scale(1.08)}
+
+        /* ── SMS ── */
+        .sb2{background:linear-gradient(135deg,#0f2d4a,#1a4a6b);border-radius:var(--r-md);padding:14px 16px;color:white;display:flex;align-items:center;gap:12px;margin-bottom:14px}
+        .si2{width:40px;height:40px;background:rgba(255,255,255,0.1);border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+        .si3 h4{font-size:0.85rem;font-weight:600}.si3 small{font-size:0.72rem;opacity:0.65}
+        .ls{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+        .lb{padding:5px 14px;border-radius:99px;border:1.5px solid var(--border);background:white;font-family:'DM Sans',sans-serif;font-size:0.75rem;font-weight:600;cursor:pointer;color:var(--text-secondary);transition:all 0.2s}
+        .lb.on{background:var(--green-800);border-color:var(--green-800);color:white}
+        .shl{max-height:180px;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+        .shi{background:var(--cream);border-radius:var(--r-sm);padding:10px 12px;border-left:3px solid #3b82f6}
+        .shi .st{font-size:0.68rem;color:var(--text-muted);margin-bottom:4px}
+        .shi .sm{font-size:0.8rem;color:var(--text-primary);line-height:1.5}
+
+        /* ── WEATHER CARD ── */
+        .wx-main{display:flex;align-items:center;gap:16px;background:linear-gradient(135deg,#0c3558,#1a5c8a);border-radius:var(--r-md);padding:16px;margin-bottom:14px}
+        .wx-icon{font-size:2.8rem;filter:drop-shadow(0 4px 8px rgba(0,0,0,0.3))}
+        .wx-temp{font-family:'Syne',sans-serif;font-size:2.4rem;font-weight:800;color:white;line-height:1}
+        .wx-unit{font-size:1rem;color:rgba(255,255,255,0.6);font-weight:400}
+        .wx-desc{font-size:0.82rem;color:rgba(255,255,255,0.7);text-transform:capitalize;margin-top:2px}
+        .wx-city{font-size:0.7rem;color:rgba(255,255,255,0.5);margin-top:2px}
+        .wx-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+        .wx-stat{background:var(--cream);border:1px solid var(--border);border-radius:var(--r-sm);padding:10px 12px;display:flex;align-items:center;gap:8px}
+        .wx-stat i{font-size:0.9rem;color:var(--green-600)}
+        .wx-stat-v{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;color:var(--text-primary)}
+        .wx-stat-l{font-size:0.65rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em}
+        .irr-btn{width:100%;background:linear-gradient(135deg,#0c5b8a,#1a82b5);color:white;border:none;padding:13px 20px;border-radius:var(--r-xl);font-family:'Syne',sans-serif;font-weight:700;font-size:0.88rem;cursor:pointer;transition:all 0.25s;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 4px 14px rgba(26,130,181,0.35)}
+        .irr-btn:hover:not(:disabled){background:linear-gradient(135deg,#0a4d77,#166fa0);transform:translateY(-2px);box-shadow:0 8px 22px rgba(26,130,181,0.4)}
+        .irr-btn:disabled{opacity:0.55;cursor:not-allowed;transform:none}
+        .wx-loading{display:flex;align-items:center;justify-content:center;gap:10px;padding:30px;color:var(--text-muted);font-size:0.85rem}
+        .wx-spinner{width:20px;height:20px;border:2px solid var(--border);border-top-color:var(--green-500);border-radius:50%;animation:spin 0.8s linear infinite}
+        .wx-error{background:var(--earth-200);border-radius:var(--r-md);padding:14px;font-size:0.82rem;color:var(--earth-700);line-height:1.5;text-align:center}
+
+        /* ── IRRIGATION MODAL ── */
+        /* Command Center */
+        .mission-card{background:linear-gradient(135deg,#0f241b 0%,#14392a 52%,#1d5738 100%);color:white;position:relative;overflow:hidden}
+        .mission-card::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 12% 18%,rgba(122,222,163,0.18),transparent 32%),radial-gradient(circle at 88% 12%,rgba(245,200,66,0.18),transparent 26%),linear-gradient(125deg,rgba(255,255,255,0.07),transparent 38%);pointer-events:none}
+        .mission-card>*{position:relative;z-index:1}
+        .mission-card .clbl{color:rgba(255,255,255,0.62)}
+        .mission-card .ch h3{color:white}
+        .mission-shell{display:grid;grid-template-columns:230px 1fr 250px;gap:16px;align-items:stretch}
+        .mission-score{padding:18px;border-radius:var(--r-lg);background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);box-shadow:inset 0 1px 0 rgba(255,255,255,0.06)}
+        .mission-kicker{font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.54);font-weight:700;margin-bottom:10px}
+        .mission-value{font-family:'Syne',sans-serif;font-size:3.1rem;line-height:0.95;font-weight:800;color:white}
+        .mission-value small{font-size:0.88rem;font-weight:500;color:rgba(255,255,255,0.62)}
+        .mission-label{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:99px;font-size:0.72rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;margin:12px 0}
+        .mission-label.strong{background:rgba(76,201,125,0.16);color:#c3ffd9;border:1px solid rgba(76,201,125,0.28)}
+        .mission-label.watch{background:rgba(245,200,66,0.16);color:#ffe6a1;border:1px solid rgba(245,200,66,0.25)}
+        .mission-label.critical{background:rgba(248,113,113,0.16);color:#ffd1d1;border:1px solid rgba(248,113,113,0.24)}
+        .mission-blurb{font-size:0.82rem;line-height:1.55;color:rgba(255,255,255,0.76)}
+        .mission-signals{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+        .signal-pill{padding:5px 10px;border-radius:99px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);font-size:0.68rem;color:rgba(255,255,255,0.76);font-weight:600}
+        .mission-actions{display:grid;gap:10px}
+        .mission-action{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:var(--r-md);background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.1)}
+        .mission-action i{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.12);color:#ddfceb;font-size:0.86rem;flex-shrink:0}
+        .mission-action h4{font-family:'Syne',sans-serif;font-size:0.92rem;font-weight:700;color:white;line-height:1.1;margin-bottom:3px}
+        .mission-action p{font-size:0.78rem;line-height:1.5;color:rgba(255,255,255,0.72)}
+        .mission-side{display:grid;gap:10px}
+        .mission-note{padding:14px;border-radius:var(--r-md);background:rgba(6,20,14,0.28);border:1px solid rgba(255,255,255,0.1)}
+        .mission-note span{display:block;font-size:0.66rem;letter-spacing:0.11em;text-transform:uppercase;color:rgba(255,255,255,0.48);font-weight:700;margin-bottom:7px}
+        .mission-note strong{display:block;font-family:'Syne',sans-serif;font-size:0.98rem;line-height:1.2;color:white;margin-bottom:6px}
+        .mission-note p{font-size:0.76rem;line-height:1.55;color:rgba(255,255,255,0.72)}
+        .mission-note code{font-family:'Syne',sans-serif;background:rgba(255,255,255,0.12);padding:2px 8px;border-radius:99px;color:#dbffe9}
+
+        /* Cooperative Exchange */
+        .coop-card{background:linear-gradient(180deg,rgba(255,255,255,0.98),#f7fbf6)}
+        .coop-callout{padding:13px 14px;border-radius:var(--r-md);background:linear-gradient(135deg,var(--green-100),#f4fbf7);border:1px solid var(--green-200);display:grid;gap:4px;margin-bottom:14px}
+        .coop-callout strong{font-family:'Syne',sans-serif;font-size:0.94rem;color:var(--green-800)}
+        .coop-callout span{font-size:0.76rem;line-height:1.5;color:var(--text-secondary)}
+        .coop-form{display:grid;gap:10px}
+        .coop-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+        .coop-sel,.coop-input{width:100%;padding:10px 14px;border-radius:var(--r-md);border:1.5px solid var(--border);background:white;font-family:'DM Sans',sans-serif;font-size:0.84rem;color:var(--text-primary);transition:all 0.2s}
+        .coop-sel:focus,.coop-input:focus{outline:none;border-color:var(--green-500);box-shadow:0 0 0 3px rgba(47,160,95,0.12)}
+        .coop-btn{width:100%;border:none;border-radius:var(--r-xl);padding:12px 18px;background:linear-gradient(135deg,var(--earth-700),var(--earth-500));color:white;font-family:'Syne',sans-serif;font-size:0.86rem;font-weight:700;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;justify-content:center;gap:8px}
+        .coop-btn:hover{transform:translateY(-1px);box-shadow:0 8px 18px rgba(92,61,30,0.16)}
+        .coop-quick{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+        .coop-chip{border-radius:99px;padding:7px 12px;background:white;border:1.5px solid var(--border);font-family:'DM Sans',sans-serif;font-size:0.74rem;font-weight:700;color:var(--text-secondary);cursor:pointer;transition:all 0.2s}
+        .coop-chip:hover{background:var(--green-800);border-color:var(--green-800);color:white}
+        .coop-list{display:grid;gap:10px;max-height:320px;overflow-y:auto}
+        .coop-item{padding:13px 14px;border-radius:var(--r-md);background:white;border:1px solid var(--border);box-shadow:var(--shadow-sm)}
+        .coop-item.local{border-color:rgba(76,201,125,0.36);box-shadow:0 0 0 1px rgba(76,201,125,0.12)}
+        .coop-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+        .coop-type{font-size:0.66rem;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;padding:4px 8px;border-radius:99px}
+        .coop-type.need{background:#fff4e5;color:#b45309}
+        .coop-type.offer{background:var(--green-100);color:var(--green-700)}
+        .coop-cat{font-size:0.68rem;font-weight:700;padding:4px 8px;border-radius:99px;background:var(--cream);color:var(--text-secondary)}
+        .coop-time{margin-left:auto;font-size:0.68rem;color:var(--text-muted)}
+        .coop-item p{font-size:0.8rem;line-height:1.5;color:var(--text-primary);margin-bottom:8px}
+        .coop-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:0.69rem;color:var(--text-muted)}
+        .coop-empty{padding:18px;border:1px dashed var(--green-200);border-radius:var(--r-md);background:#fcfffd;font-size:0.8rem;line-height:1.6;color:var(--text-muted);text-align:center}
+
+        /* Province Pulse */
+        .pulse-card{background:linear-gradient(180deg,rgba(255,255,255,0.98),#f9fbf2)}
+        .pulse-meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+        .pulse-chip{padding:6px 12px;border-radius:99px;background:white;border:1px solid var(--border);font-size:0.72rem;font-weight:700;color:var(--text-secondary)}
+        .pulse-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+        .pulse-tile{padding:14px;border-radius:var(--r-md);border:1px solid var(--border);background:linear-gradient(180deg,#ffffff,#f8fbf7);position:relative;overflow:hidden}
+        .pulse-tile::before{content:'';position:absolute;right:-26px;top:-26px;width:78px;height:78px;border-radius:50%;background:radial-gradient(circle,rgba(47,160,95,0.11),transparent 70%)}
+        .pulse-tile.you{border-color:rgba(47,160,95,0.42);box-shadow:0 0 0 1px rgba(47,160,95,0.12)}
+        .pulse-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+        .pulse-top h4{font-family:'Syne',sans-serif;font-size:0.92rem;font-weight:700;color:var(--text-primary);line-height:1}
+        .pulse-status{margin-left:auto;font-size:0.64rem;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;padding:4px 9px;border-radius:99px}
+        .pulse-status.strong{background:var(--green-100);color:var(--green-700)}
+        .pulse-status.watch{background:#fff2d8;color:#b45309}
+        .pulse-status.critical{background:#fee2e2;color:#b91c1c}
+        .pulse-score{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:var(--text-primary);line-height:1;margin-bottom:10px}
+        .pulse-score small{font-size:0.8rem;color:var(--text-muted);font-weight:500}
+        .pulse-bar{height:8px;border-radius:99px;background:#edf3ee;overflow:hidden;margin-bottom:10px}
+        .pulse-fill{display:block;height:100%;border-radius:99px}
+        .pulse-fill.strong{background:linear-gradient(90deg,var(--green-500),var(--green-300))}
+        .pulse-fill.watch{background:linear-gradient(90deg,#f59e0b,#facc15)}
+        .pulse-fill.critical{background:linear-gradient(90deg,#ef4444,#fb7185)}
+        .pulse-metrics{display:flex;gap:8px;flex-wrap:wrap;font-size:0.72rem;color:var(--text-secondary);margin-bottom:8px}
+        .pulse-risk{font-size:0.76rem;line-height:1.5;color:var(--text-secondary)}
+
+        .irr-overlay{position:fixed;inset:0;z-index:600;background:rgba(10,35,24,0.75);display:flex;align-items:center;justify-content:center;padding:24px;backdrop-filter:blur(6px);animation:fadeUp 0.2s ease}
+        .irr-panel{background:white;border-radius:var(--r-xl);width:100%;max-width:760px;max-height:88vh;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 32px 80px rgba(10,35,24,0.3),0 0 0 1px var(--card-border)}
+        .irr-head{background:linear-gradient(135deg,var(--green-900),var(--green-800));padding:20px 24px;display:flex;align-items:center;gap:14px;flex-shrink:0}
+        .irr-head-icon{width:46px;height:46px;background:rgba(255,255,255,0.12);border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0}
+        .irr-head-txt h2{font-family:'Syne',sans-serif;font-size:1.15rem;font-weight:800;color:white;line-height:1}
+        .irr-head-txt small{font-size:0.72rem;color:rgba(255,255,255,0.55);margin-top:3px;display:block}
+        .irr-close{margin-left:auto;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.7);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:0.9rem;transition:all 0.2s;display:flex;align-items:center;justify-content:center}
+        .irr-close:hover{background:rgba(255,255,255,0.2);color:white}
+        .irr-wx-strip{background:linear-gradient(135deg,#0c3558,#1a5c8a);padding:12px 24px;display:flex;align-items:center;gap:20px;flex-shrink:0;flex-wrap:wrap}
+        .irr-wx-item{display:flex;align-items:center;gap:6px;font-size:0.78rem;color:rgba(255,255,255,0.75)}
+        .irr-wx-item strong{color:white}
+        .irr-body{padding:20px 24px;overflow-y:auto;flex:1}
+        .irr-loading{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:48px;color:var(--text-muted)}
+        .irr-spinner{width:36px;height:36px;border:3px solid var(--border);border-top-color:var(--green-500);border-radius:50%;animation:spin 0.8s linear infinite}
+        .irr-loading p{font-size:0.88rem;color:var(--text-secondary);text-align:center}
+        .irr-grid{display:flex;flex-direction:column;gap:10px}
+        .irr-day{background:var(--cream);border:1px solid var(--border);border-radius:var(--r-md);padding:14px 16px;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start}
+        .irr-day-badge{width:48px;height:48px;background:linear-gradient(135deg,var(--green-700),var(--green-600));border-radius:var(--r-sm);display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;font-family:'Syne',sans-serif}
+        .irr-day-badge .dn{font-size:0.62rem;font-weight:700;color:rgba(255,255,255,0.65);text-transform:uppercase;line-height:1}
+        .irr-day-badge .dd{font-size:1.1rem;font-weight:800;color:white;line-height:1.1}
+        .irr-day-content h4{font-family:'Syne',sans-serif;font-size:0.88rem;font-weight:700;color:var(--text-primary);margin-bottom:4px}
+        .irr-day-content p{font-size:0.78rem;color:var(--text-secondary);line-height:1.5}
+        .irr-day-content .tip{font-size:0.72rem;color:var(--text-muted);margin-top:4px;font-style:italic}
+        .irr-day-meta{display:flex;flex-direction:column;gap:4px;align-items:flex-end;flex-shrink:0}
+        .irr-chip{font-size:0.68rem;font-weight:700;padding:3px 10px;border-radius:99px;white-space:nowrap}
+        .irr-chip.time{background:#e8f0fe;color:#1e40af}
+        .irr-chip.dur{background:var(--green-100);color:var(--green-700)}
+        .irr-chip.amt{background:#fef9e8;color:var(--gold-dim)}
+        .irr-footer{padding:14px 24px;border-top:1px solid var(--border);background:var(--cream);flex-shrink:0;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+        .irr-footer small{font-size:0.72rem;color:var(--text-muted)}
+        .irr-done-btn{background:linear-gradient(135deg,var(--green-700),var(--green-600));color:white;border:none;padding:10px 22px;border-radius:var(--r-xl);font-family:'Syne',sans-serif;font-weight:700;font-size:0.82rem;cursor:pointer;transition:all 0.2s}
+        .irr-done-btn:hover{transform:translateY(-1px)}
+
+        /* ── NETWORK ── */
+        .nm{background:linear-gradient(135deg,var(--green-900),var(--green-800));border-radius:var(--r-md);padding:16px;position:relative;overflow:hidden}
+        .nm::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 30% 50%,rgba(79,201,125,0.1) 0%,transparent 60%),radial-gradient(circle at 80% 20%,rgba(245,200,66,0.06) 0%,transparent 50%)}
+        .nn-wrap{position:relative;z-index:1;display:flex;flex-direction:column;gap:8px}
+        .nn{display:flex;align-items:center;gap:10px;padding:10px 12px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);border-radius:var(--r-sm)}
+        .ni{width:8px;height:8px;border-radius:50%;background:var(--green-400);animation:pulse 2s ease-in-out infinite;flex-shrink:0}
+        .ni.off{background:#f59e0b;animation:none}
+        .nn-name{font-size:0.82rem;color:white;font-weight:500;flex:1}
+        .nt{font-size:0.65rem;font-weight:700;padding:3px 8px;border-radius:99px;text-transform:uppercase;letter-spacing:0.05em}
+        .nt.iot{background:rgba(76,201,125,0.2);color:var(--green-300)}
+        .nt.ben{background:rgba(245,200,66,0.2);color:var(--gold)}
+        .ns2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+        .nst{background:rgba(255,255,255,0.05);border-radius:var(--r-sm);padding:10px;text-align:center}
+        .nsv{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;color:var(--green-400);line-height:1}
+        .nsl{font-size:0.65rem;color:rgba(255,255,255,0.5);margin-top:3px;text-transform:uppercase;letter-spacing:0.05em}
+        .div{height:1px;background:var(--border);margin:14px 0}
+        .es{text-align:center;padding:24px;color:var(--text-muted);font-size:0.85rem}
+
+        /* ── FLOATING CHATBOT ── */
+        .fab{position:fixed;bottom:28px;right:28px;z-index:900;display:none;align-items:center;gap:10px;background:linear-gradient(135deg,var(--green-700),var(--green-600));color:white;border:none;border-radius:var(--r-xl);padding:14px 22px;cursor:pointer;box-shadow:0 6px 24px rgba(35,122,75,0.45);font-family:'Syne',sans-serif;font-size:0.88rem;font-weight:700;letter-spacing:0.02em;transition:all 0.25s}
+        .fab:hover{transform:translateY(-3px);box-shadow:0 10px 32px rgba(35,122,75,0.5)}
+        .fab .fd{width:8px;height:8px;background:var(--gold);border-radius:50%;animation:pulse 2s ease-in-out infinite}
+        .bot-panel{position:fixed;bottom:90px;right:28px;z-index:901;width:380px;background:white;border-radius:var(--r-lg);box-shadow:0 20px 60px rgba(10,35,24,0.2),0 0 0 1px var(--card-border);display:flex;flex-direction:column;overflow:hidden;transform:scale(0.9) translateY(20px);transform-origin:bottom right;opacity:0;pointer-events:none;transition:all 0.25s cubic-bezier(0.34,1.56,0.64,1);max-height:560px}
+        .bot-panel.on{transform:scale(1) translateY(0);opacity:1;pointer-events:all}
+        .bp-hdr{background:linear-gradient(135deg,var(--green-800),var(--green-700));padding:16px 18px;display:flex;align-items:center;gap:12px}
+        .bp-icon{width:36px;height:36px;background:rgba(255,255,255,0.15);border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+        .bp-txt h4{font-family:'Syne',sans-serif;font-size:0.92rem;font-weight:700;color:white;line-height:1}
+        .bp-txt small{font-size:0.72rem;color:rgba(255,255,255,0.6)}
+        .bp-ai-badge{margin-left:auto;font-size:0.62rem;font-weight:700;background:rgba(255,255,255,0.15);color:rgba(255,255,255,0.85);padding:3px 8px;border-radius:99px;border:1px solid rgba(255,255,255,0.2);letter-spacing:0.04em;text-transform:uppercase}
+        .bp-cls{background:none;border:none;color:rgba(255,255,255,0.6);cursor:pointer;font-size:1.1rem;padding:4px;transition:color 0.2s;margin-left:8px}
+        .bp-cls:hover{color:white}
+        .bp-chips{display:flex;gap:6px;padding:12px 14px;flex-wrap:wrap;border-bottom:1px solid var(--border)}
+        .bc{padding:4px 12px;border-radius:99px;font-size:0.72rem;font-weight:600;border:1.5px solid var(--border);background:var(--cream);cursor:pointer;transition:all 0.2s;color:var(--text-secondary)}
+        .bc:hover{background:var(--green-800);border-color:var(--green-800);color:white}
+        .bp-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;max-height:300px}
+        .bm{padding:10px 13px;border-radius:var(--r-md);font-size:0.83rem;line-height:1.6;max-width:92%}
+        .bm.bot{background:var(--green-100);border:1px solid var(--green-200);color:var(--green-900);align-self:flex-start;border-bottom-left-radius:4px}
+        .bm.usr{background:var(--green-800);color:white;align-self:flex-end;border-bottom-right-radius:4px}
+        .bm .bmt{font-size:0.65rem;opacity:0.6;margin-bottom:3px}
+        .bm.typing-msg{opacity:0.7}
+        .typing-dot{display:inline-block;width:6px;height:6px;background:var(--green-600);border-radius:50%;animation:pulse 1.2s ease-in-out infinite}
+        .typing-dot:nth-child(2){animation-delay:0.2s}
+        .typing-dot:nth-child(3){animation-delay:0.4s}
+        .bp-inp{display:flex;gap:8px;padding:12px 14px;border-top:1px solid var(--border)}
+        .bpi{flex:1;padding:9px 14px;border-radius:var(--r-xl);border:1.5px solid var(--border);background:var(--cream);font-family:'DM Sans',sans-serif;font-size:0.85rem;transition:all 0.2s}
+        .bpi:focus{outline:none;border-color:var(--green-500);background:white}
+        .bps{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--green-700),var(--green-600));color:white;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:0.85rem;flex-shrink:0;transition:transform 0.2s}
+        .bps:hover{transform:scale(1.1)}
+
+        footer{margin-top:48px;text-align:center;padding:20px;border-top:1px solid var(--border)}
+        footer span{font-size:0.75rem;color:var(--text-muted)}
+        footer .ds{margin:0 8px;opacity:0.4}
+
+        @media(max-width:1180px){.mission-shell{grid-template-columns:1fr}.pulse-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+        @media(max-width:1100px){.c4{grid-column:span 6}.c8{grid-column:span 6}}
+        @media(max-width:768px){.aw{padding:16px 16px 100px}.c4,.c6,.c8,.c12{grid-column:span 12}.ob-layout{grid-template-columns:1fr}.ob-hero{display:none}.bot-panel{width:calc(100vw - 32px);right:16px}.irr-panel{max-height:95vh}.irr-day{grid-template-columns:auto 1fr}.irr-day-meta{display:none}.mission-shell,.coop-row,.pulse-grid{grid-template-columns:1fr}.mission-score{padding:16px}.mission-value{font-size:2.5rem}}
+    </style>
+</head>
+<body>
+
+<!-- FLOATING CHATBOT -->
+<button class="fab" id="fab">
+    <span>🤖</span> Talk to AgriBot <span class="fd"></span>
+</button>
+<div class="bot-panel" id="botPanel">
+    <div class="bp-hdr">
+        <div class="bp-icon">🌾</div>
+        <div class="bp-txt"><h4>AgriBot</h4><small>AI-powered farming assistant</small></div>
+        <span class="bp-ai-badge">Gemini AI</span>
+        <button class="bp-cls" id="bpClose"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="bp-chips">
+        <span class="bc" data-q="How do I control fall armyworm?">🐛 Pests</span>
+        <span class="bc" data-q="Drought management tips for my farm">💧 Drought</span>
+        <span class="bc" data-q="How to improve soil health?">🌱 Soil</span>
+        <span class="bc" data-q="Livestock disease prevention tips">🐄 Livestock</span>
+    </div>
+    <div class="bp-msgs" id="bpMsgs">
+        <div class="bm bot"><div class="bmt">🤖 AgriBot</div>👋 Hello! I'm AgriBot — your AI-powered South African farming assistant. Ask me anything about pests, drought, soil, weather, planting, or livestock. I'm here to help!</div>
+    </div>
+    <div class="bp-inp">
+        <input type="text" class="bpi" id="bpInput" placeholder="Ask AgriBot anything..." />
+        <button class="bps" id="bpSend"><i class="fas fa-paper-plane"></i></button>
+    </div>
+</div>
+
+<div id="app"></div>
+
+<script>
+// ── API CONFIG ──
+const WEATHER_API_KEY = 'fab52b80c0265d27c0471f9d5ea0ff0f';
+const GEMINI_API_KEY = 'AIzaSyASXcXJnh27hF01deDTYjjv3tgNP4e7jyQ'.trim();
+const GEMINI_MODEL = 'gemini-2.5-flash';
+
+// ── PROVINCE → CITY MAPPING ──
+const PROVINCE_CITIES = {
+    "Limpopo":       "Polokwane,ZA",
+    "Mpumalanga":    "Nelspruit,ZA",
+    "Gauteng":       "Johannesburg,ZA",
+    "KwaZulu-Natal": "Durban,ZA",
+    "Western Cape":  "Cape Town,ZA",
+    "Eastern Cape":  "East London,ZA",
+    "Free State":    "Bloemfontein,ZA",
+    "Northern Cape": "Kimberley,ZA",
+    "North West":    "Mahikeng,ZA"
+};
+
+// ── WEATHER EMOJI MAP ──
+const WX_EMOJI = {
+    Clear:'☀️', Clouds:'⛅', Rain:'🌧️', Drizzle:'🌦️',
+    Thunderstorm:'⛈️', Snow:'❄️', Mist:'🌫️', Fog:'🌫️',
+    Haze:'🌫️', Dust:'🌪️', Sand:'🌪️', Smoke:'🌫️',
+    Squall:'💨', Tornado:'🌀'
+};
+
+// ── WEATHER API ──
+async function fetchWeather(province) {
+    const city = PROVINCE_CITIES[province] || (province + ',ZA');
+    try {
+        const res = await fetch(
+            `https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(city)}&units=metric&appid=${WEATHER_API_KEY}`
+        );
+        if (!res.ok) throw new Error(`Weather API ${res.status}`);
+        const d = await res.json();
+        return {
+            temp:        Math.round(d.main.temp),
+            feelsLike:   Math.round(d.main.feels_like),
+            humidity:    d.main.humidity,
+            condition:   d.weather[0].main,
+            description: d.weather[0].description,
+            windSpeed:   Math.round(d.wind.speed * 3.6), // m/s → km/h
+            windDir:     d.wind.deg,
+            city:        d.name,
+            visibility:  d.visibility ? Math.round(d.visibility / 1000) : null
+        };
+    } catch(e) {
+        console.warn('Weather fetch failed:', e);
+        return null;
+    }
+}
+
+// ── GEMINI CHAT ──
+async function geminiChat(userMessage, conversationHistory, farmerCtx) {
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${GEMINI_API_KEY}`;
+    const systemText = `You are AgriBot — an expert South African agricultural AI assistant built for Harvest Nation, a smart farmer network. You provide practical, actionable farming advice tailored to South African conditions.
+
+Farmer profile:
+- Name: ${farmerCtx.name}
+- Province: ${farmerCtx.province}
+- Crops/Livestock: ${farmerCtx.crops}
+- Farmer type: ${farmerCtx.type === 'iot' ? 'IoT-enabled (shares sensor data)' : 'Standard farmer (receives alerts)'}
+
+Guidelines:
+- Give specific, practical advice relevant to South African agriculture
+- Reference local conditions, local product names, and local regulations where relevant
+- Use numbered steps for action plans
+- Include specific measurements, timing, and product names where helpful
+- Be conversational but professional
+- Keep responses focused and useful — no fluff
+- If asked about a pest, disease, or condition relevant to the farmer's province or crops, prioritize that context`;
+
+    // Build conversation array
+    const contents = [];
+    for (const msg of conversationHistory) {
+        contents.push({ role: msg.role, parts: [{ text: msg.text }] });
+    }
+    contents.push({ role: 'user', parts: [{ text: userMessage }] });
+
+    const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            system_instruction: { parts: [{ text: systemText }] },
+            contents,
+            generationConfig: { maxOutputTokens: 1024, temperature: 0.7 }
+        })
+    });
+    if (!res.ok) {
+        const err = await res.json().catch(()=>({}));
+        throw new Error(`Gemini ${res.status}: ${JSON.stringify(err)}`);
+    }
+    const data = await res.json();
+    return data.candidates[0].content.parts[0].text;
+}
+
+// ── GEMINI IRRIGATION PLAN ──
+
+// Attempts to extract and repair a potentially truncated JSON array from Gemini
+function extractJsonArray(raw) {
+    // Strip markdown fences
+    let s = raw.replace(/```json|```/gi, '').trim();
+
+    // Try direct parse first
+    try { return JSON.parse(s); } catch(_) {}
+
+    // Find the opening bracket
+    const start = s.indexOf('[');
+    if (start === -1) throw new Error('No JSON array found in response');
+    s = s.slice(start);
+
+    // Try again after slicing
+    try { return JSON.parse(s); } catch(_) {}
+
+    // Response was truncated — close any open string, object, and the array
+    // Remove trailing partial token (incomplete key/value after last comma or colon)
+    s = s.replace(/,\s*$/, '');           // trailing comma
+    s = s.replace(/:\s*"[^"]*$/, '');     // open string value
+    s = s.replace(/:\s*$/, '');           // dangling colon
+    s = s.replace(/,\s*"[^"]*$/, '');     // open key
+
+    // Count open braces to know how many to close
+    let opens = 0;
+    for (const ch of s) { if (ch === '{') opens++; else if (ch === '}') opens--; }
+    for (let i = 0; i < opens; i++) s += '}';
+
+    // Close the array if not closed
+    if (!s.trimEnd().endsWith(']')) s += ']';
+
+    return JSON.parse(s);
+}
+
+async function generateIrrigationPlan(crop, province, weatherData) {
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${GEMINI_API_KEY}`;
+
+    // Concise prompt — short field values prevent truncation
+    const prompt = `You are a South African agronomist. Return a JSON array of EXACTLY 7 irrigation schedule objects for a farmer in ${province} growing: ${crop}.
+Weather: ${weatherData.temp}C, ${weatherData.humidity}% humidity, ${weatherData.condition}, wind ${weatherData.windSpeed}km/h. Season: late March (end of summer).
+Rules:
+- Return ONLY the raw JSON array, no markdown, no explanation
+- Keep ALL string values under 80 characters
+- Each object must have ONLY these 6 keys: day, time, duration, amount, action, tip
+Example of one object: {"day":"Day 1","time":"5:30 AM","duration":"20 min","amount":"8mm","action":"Water deeply before heat peak","tip":"Mulch around base to retain moisture"}
+Return all 7 objects now:`;
+
+    const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }],
+            generationConfig: {
+                response_mime_type: 'application/json',
+                maxOutputTokens: 1200,
+                temperature: 0.3
+            }
+        })
+    });
+
+    if (!res.ok) {
+        const errBody = await res.json().catch(() => ({}));
+        throw new Error(`Gemini ${res.status}: ${JSON.stringify(errBody)}`);
+    }
+
+    const data = await res.json();
+
+    // Handle safety blocks
+    const candidate = data.candidates?.[0];
+    if (!candidate) throw new Error('No candidates returned from Gemini');
+    if (candidate.finishReason === 'SAFETY') throw new Error('Response blocked by safety filters');
+
+    const raw = candidate.content?.parts?.[0]?.text || '';
+    if (!raw) throw new Error('Empty response from Gemini');
+
+    return extractJsonArray(raw);
+}
+
+// ── DATA ──
+const PD = {
+    "Limpopo":{temp:32.4,soilMoisture:28,pestRisk:"High - Fall Armyworm",rainfallAlert:"Drought conditions persist",cropAdvice:"Prioritize drought-resistant maize varieties",solution:"🌽 FALL ARMYWORM SOLUTION: Apply Emamectin benzoate or Spinetoram. Use pheromone traps. Plant Bt maize varieties."},
+    "Mpumalanga":{temp:28.1,soilMoisture:45,pestRisk:"Medium - Citrus thrips",rainfallAlert:"Scattered showers expected",cropAdvice:"Citrus and subtropical fruit monitoring",solution:"🍊 CITRUS THRIPS SOLUTION: Spray Spinosad or Abamectin. Maintain orchard hygiene. Introduce predatory mites."},
+    "Gauteng":{temp:26.8,soilMoisture:52,pestRisk:"Low",rainfallAlert:"Light rain possible",cropAdvice:"Urban farming - optimal conditions",solution:"🌱 URBAN FARMING TIP: Use drip irrigation. Apply compost tea for soil health. Monitor for aphids weekly."},
+    "KwaZulu-Natal":{temp:29.3,soilMoisture:68,pestRisk:"Medium - Sugarcane borer",rainfallAlert:"High humidity alerts",cropAdvice:"Sugarcane harvest planning",solution:"🌾 SUGARCANE BORER SOLUTION: Release Trichogramma wasps. Use pheromone traps. Apply Bacillus thuringiensis."},
+    "Western Cape":{temp:24.2,soilMoisture:42,pestRisk:"Low-Medium",rainfallAlert:"Winter rainfall pattern",cropAdvice:"Wine grapes - disease pressure low",solution:"🍇 GRAPEVINE SOLUTION: Apply sulfur for powdery mildew. Use copper fungicides after rain. Prune for air circulation."},
+    "Eastern Cape":{temp:26.5,soilMoisture:38,pestRisk:"Medium - Livestock ticks",rainfallAlert:"Irregular rainfall",cropAdvice:"Mixed farming - soil conservation",solution:"🐄 TICK CONTROL SOLUTION: Rotate grazing. Apply synthetic pyrethroids. Use tick-resistant cattle breeds. Dip weekly."},
+    "Free State":{temp:27.9,soilMoisture:31,pestRisk:"High - Maize stalk borer",rainfallAlert:"Below average rainfall",cropAdvice:"Maize - early harvesting advised",solution:"🌽 MAIZE STALK BORER SOLUTION: Apply Cypermethrin. Intercrop with legumes. Remove crop residues. Use resistant varieties."},
+    "Northern Cape":{temp:34.2,soilMoisture:19,pestRisk:"Severe - Locust swarms",rainfallAlert:"Extreme drought",cropAdvice:"Irrigation critical - grape and lucerne",solution:"🦗 LOCUST CONTROL: Apply Fipronil bait. Organize community spraying. Monitor outbreak areas. Report to DAFF immediately."},
+    "North West":{temp:30.1,soilMoisture:34,pestRisk:"High - Cattle disease risk",rainfallAlert:"Erratic rainfall",cropAdvice:"Sunflower and maize - moisture stress",solution:"🐄 LIVESTOCK SOLUTION: Vaccinate against lumpy skin disease. Provide mineral licks. Ensure clean water sources."}
+};
+const TRANS = {English:{p:"📱 ALERT"},Zulu:{p:"📱 ISEXWAYISO"},Afrikaans:{p:"📱 WAARSKUWING"},Xhosa:{p:"📱 ISILUMKISO"}};
+
+// ── STATE ──
+let farmers=[], currentFarmer=null, activityFeed=[], timer=null, smsSubs=[], commMsgs=[], feedFilter='all';
+let botHistory=[];   // [{role:'user'|'model', text:'...'}]
+let currentWeather=null;
+let coopPosts=[];
+
+// ── UTILS ──
+const esc = s => s ? s.replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])) : '';
+const ts = d => new Date(d).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+function moisSt(v){if(v<30)return['dn','Critical'];if(v<45)return['wn','Low'];if(v>70)return['wn','Excess'];return['ok','Good']}
+function tempSt(v){if(v>33)return['dn','Extreme'];if(v>30)return['wn','Hot'];return['ok','Normal']}
+function pestCl(v){if(v.includes('Severe')||v.includes('Critical'))return'dn';if(v.includes('High'))return'wn';return'ok'}
+function feedCl(t){if(t.includes('DROUGHT')||t.includes('HEAT')||t.includes('CRITICAL')||t.includes('Severe'))return'd';if(t.includes('ALERT')||t.includes('⚠️')||t.includes('High'))return'w';return'i'}
+function windDir(deg){const dirs=['N','NE','E','SE','S','SW','W','NW'];return dirs[Math.round(deg/45)%8]}
+function clamp(v,min,max){return Math.min(max,Math.max(min,v))}
+function ago(d){const diff=Math.max(1,Math.round((Date.now()-new Date(d).getTime())/60000));if(diff<60)return`${diff}m ago`;if(diff<1440)return`${Math.round(diff/60)}h ago`;return`${Math.round(diff/1440)}d ago`}
+
+const COOP_CATEGORIES=['Water tanker','Boom sprayer','Mulch bales','Seedlings','Transport','Cold room','Drone scouting','Vet support'];
+
+function scoreTone(score){if(score>=78)return'strong';if(score>=58)return'watch';return'critical'}
+function scoreLabel(score){if(score>=78)return'Ready';if(score>=58)return'Watch';return'Critical'}
+function riskPenalty(risk=''){
+    if(risk.includes('Severe')) return 26;
+    if(risk.includes('Critical')) return 24;
+    if(risk.includes('High')) return 16;
+    if(risk.includes('Medium')) return 9;
+    if(risk.includes('Low-Medium')) return 7;
+    return risk==='Low' ? 2 : 5;
+}
+function scoreProvince(info, weather=null, farmer=null){
+    let score=92;
+    score-=Math.max(0,40-info.soilMoisture)*1.25;
+    score-=Math.max(0,info.temp-30)*2.4;
+    if(info.soilMoisture>70) score-=6;
+    score-=riskPenalty(info.pestRisk);
+    if(weather){
+        score-=Math.max(0,weather.temp-31)*1.15;
+        if(weather.humidity>78&&info.pestRisk!=='Low') score-=6;
+        if(weather.windSpeed>24) score-=4;
+        if(weather.visibility!=null&&weather.visibility<3) score-=3;
+    }
+    if(farmer?.type==='iot') score+=4;
+    if(farmer?.receiveSMS) score+=3;
+    return clamp(Math.round(score),18,98);
+}
+function buildPlaybook(info, weather, farmer){
+    const steps=[];
+    if(info.soilMoisture<30) steps.push({icon:'fa-droplet',title:'Stabilize root zone today',detail:`Irrigate before 08:00, then add mulch while soil moisture is at ${info.soilMoisture}%.`});
+    else if(info.soilMoisture<45) steps.push({icon:'fa-cloud-showers-water',title:'Switch to water-save mode',detail:`Run shorter early-morning cycles and protect every litre while moisture sits at ${info.soilMoisture}%.`});
+    if(info.pestRisk.includes('Severe')||info.pestRisk.includes('Critical')||info.pestRisk.includes('High')) steps.push({icon:'fa-bug',title:'Launch a field scout sweep',detail:`Scout hot spots this afternoon and prep targeted control for ${info.pestRisk.toLowerCase()}.`});
+    if((weather?.humidity||0)>76) steps.push({icon:'fa-seedling',title:'Pre-empt fungal pressure',detail:`Increase canopy airflow and avoid late-evening irrigation while humidity stays near ${weather.humidity}%.`});
+    if((weather?.temp||0)>31||info.temp>32) steps.push({icon:'fa-sun-plant-wilt',title:'Protect crops from heat shock',detail:`Shift labour and irrigation earlier, then shield sensitive blocks before peak temperature.`});
+    if((weather?.windSpeed||0)>22) steps.push({icon:'fa-wind',title:'Tighten spray windows',detail:`Delay foliar work until wind drops below 20 km/h to reduce drift and product waste.`});
+    if(!farmer.receiveSMS) steps.push({icon:'fa-satellite-dish',title:'Turn on an offline alert lane',detail:'Activate SMS so critical actions still reach you when connectivity drops.'});
+    if(steps.length<3) steps.push({icon:'fa-book-open',title:'Log one learning before sunset',detail:'Capture what changed in the field today so your next action is based on evidence, not guesswork.'});
+    return steps.slice(0,3);
+}
+function buildOutlook(info, weather){
+    if(weather){
+        if(weather.temp>32&&info.soilMoisture<35) return 'The next 72 hours are likely to tighten water stress. Prioritize deep early irrigation and protect young growth.';
+        if(weather.humidity>80) return 'Humidity is high enough to raise fungal pressure. Keep airflow open and avoid overcrowded canopies.';
+        if(weather.windSpeed>24) return 'Wind exposure is the biggest short-term risk. Lock spray timing and secure lightweight infrastructure.';
+        if(weather.condition==='Rain'||weather.condition==='Drizzle') return 'Moisture relief is near, so focus on drainage checks and disease scouting instead of over-irrigating.';
+    }
+    if(info.pestRisk.includes('Severe')||info.pestRisk.includes('High')) return 'Pest pressure is the main threat right now. Faster scouting and shared equipment access will matter more than extra inputs.';
+    if(info.soilMoisture<40) return 'Water efficiency is still the decisive lever. Every saved irrigation cycle compounds through the week.';
+    return 'Field conditions are stable enough to move from reaction into planning. Use the calm window to coordinate labour, inputs, and market timing.';
+}
+function smartAsk(info, weather){
+    if(info.soilMoisture<30) return {type:'need',category:'Water tanker',text:'Need shared tanker or drip-line support for a dawn irrigation rescue window tomorrow.'};
+    if(info.pestRisk.includes('Severe')||info.pestRisk.includes('High')) return {type:'need',category:'Boom sprayer',text:'Looking for shared boom sprayer access for rapid response before pest pressure spreads.'};
+    if((weather?.temp||info.temp)>32) return {type:'need',category:'Mulch bales',text:'Need mulch or shade-net support to reduce heat stress on exposed blocks.'};
+    return {type:'offer',category:'Transport',text:'Can share transport coordination for pooled inputs or same-day produce movement.'};
+}
+function communityAssistCount(province){
+    const people=farmers.filter(f=>f.province===province&&f.id!==currentFarmer?.id).length;
+    const offers=coopPosts.filter(p=>p.province===province&&p.type==='offer').length;
+    return people+offers;
+}
+function buildMissionData(){
+    if(!currentFarmer) return null;
+    const env=PD[currentFarmer.province];
+    const score=scoreProvince(env,currentWeather,currentFarmer);
+    const smart=smartAsk(env,currentWeather);
+    return {
+        score,
+        tone:scoreTone(score),
+        label:scoreLabel(score),
+        playbook:buildPlaybook(env,currentWeather,currentFarmer),
+        outlook:buildOutlook(env,currentWeather),
+        smart,
+        supportCount:communityAssistCount(currentFarmer.province),
+        networkModes:[
+            currentFarmer.type==='iot'?'Field sensor lane live':'Community lane live',
+            currentFarmer.receiveSMS?`SMS ${currentFarmer.language} active`:'Web dashboard only',
+            currentWeather?'Weather lock synced':'Sensor-first mode'
+        ]
+    };
+}
+function pulseSnapshot(){
+    return Object.entries(PD).map(([province,info])=>{
+        const score=scoreProvince(info);
+        const tone=scoreTone(score);
+        const risk=info.pestRisk!=='Low'?info.pestRisk:info.soilMoisture<45?'Water stress':info.rainfallAlert;
+        return {province,info,score,tone,label:scoreLabel(score),risk};
+    }).sort((a,b)=>a.score-b.score);
+}
+function quickCoopTemplates(){
+    if(!currentFarmer) return [];
+    const env=PD[currentFarmer.province];
+    const primary=smartAsk(env,currentWeather);
+    const options=[primary];
+    if(primary.category!=='Boom sprayer') options.push({type:'need',category:'Boom sprayer',text:'Need fast access to calibrated spray equipment for precise response work.'});
+    if(primary.category!=='Mulch bales') options.push({type:'need',category:'Mulch bales',text:'Need mulch or shade materials to reduce evaporation on exposed fields.'});
+    options.push({type:'offer',category:'Transport',text:'Can help coordinate pooled transport, deliveries, or same-route input pickups.'});
+    return options.slice(0,3);
+}
+function visibleCoopPosts(){
+    if(!currentFarmer) return [];
+    const wanted=smartAsk(PD[currentFarmer.province],currentWeather).category;
+    return [...coopPosts].sort((a,b)=>{
+        const score=(item)=>(item.province===currentFarmer.province?4:0)+(item.category===wanted?2:0)+(item.type==='offer'?1:0);
+        return score(b)-score(a) || new Date(b.timestamp)-new Date(a.timestamp);
+    }).slice(0,5);
+}
+function renderMissionCenter(){
+    const root=document.getElementById('missionCenter');
+    if(!root||!currentFarmer) return;
+    const data=buildMissionData();
+    root.innerHTML=`
+        <div class="mission-shell">
+            <div class="mission-score">
+                <div class="mission-kicker">Farm Readiness</div>
+                <div class="mission-value">${data.score}<small>/100</small></div>
+                <div class="mission-label ${data.tone}">${data.label} Mode</div>
+                <div class="mission-blurb">This score blends soil stress, heat pressure, pest intensity, and how many alert lanes are active for your farm.</div>
+                <div class="mission-signals">
+                    ${data.networkModes.map(item=>`<span class="signal-pill">${esc(item)}</span>`).join('')}
+                </div>
+            </div>
+            <div class="mission-actions">
+                ${data.playbook.map(item=>`
+                    <div class="mission-action">
+                        <i class="fas ${item.icon}"></i>
+                        <div>
+                            <h4>${esc(item.title)}</h4>
+                            <p>${esc(item.detail)}</p>
+                        </div>
+                    </div>
+                `).join('')}
+            </div>
+            <div class="mission-side">
+                <div class="mission-note">
+                    <span>72 Hour Outlook</span>
+                    <strong>${data.label} the next window</strong>
+                    <p>${esc(data.outlook)}</p>
+                </div>
+                <div class="mission-note">
+                    <span>Best Shared Move</span>
+                    <strong>${esc(data.smart.category)}</strong>
+                    <p>${esc(data.smart.text)}</p>
+                </div>
+                <div class="mission-note">
+                    <span>Offline Rescue Mode</span>
+                    <strong>${data.supportCount} nearby support signals</strong>
+                    <p>Use <code>*384*58280#</code> for a fallback flow if connectivity drops while you are still in the field.</p>
+                </div>
+            </div>
+        </div>`;
+}
+function renderProvincePulse(){
+    const grid=document.getElementById('pulseGrid');
+    const meta=document.getElementById('pulseMeta');
+    if(!grid) return;
+    const data=pulseSnapshot();
+    const hotspot=data[0];
+    const strongest=data[data.length-1];
+    const underWatch=data.filter(item=>item.score<70).length;
+    if(meta){
+        meta.innerHTML=`
+            <span class="pulse-chip">Hotspot: ${esc(hotspot.province)}</span>
+            <span class="pulse-chip">Strongest buffer: ${esc(strongest.province)}</span>
+            <span class="pulse-chip">${underWatch} provinces under watch</span>`;
+    }
+    grid.innerHTML=data.map(item=>`
+        <div class="pulse-tile ${item.province===currentFarmer?.province?'you':''}">
+            <div class="pulse-top">
+                <h4>${esc(item.province)}</h4>
+                <span class="pulse-status ${item.tone}">${item.label}</span>
+            </div>
+            <div class="pulse-score">${item.score}<small>/100</small></div>
+            <div class="pulse-bar"><span class="pulse-fill ${item.tone}" style="width:${item.score}%"></span></div>
+            <div class="pulse-metrics">
+                <span>${item.info.temp} C</span>
+                <span>${item.info.soilMoisture}% soil</span>
+            </div>
+            <div class="pulse-risk">${esc(item.risk)}</div>
+        </div>
+    `).join('');
+}
+function bindCoopQuickActions(){
+    document.querySelectorAll('.coop-chip').forEach(btn=>{
+        btn.addEventListener('click',()=>{
+            const intent=document.getElementById('coopIntent');
+            const category=document.getElementById('coopCategory');
+            const note=document.getElementById('coopNote');
+            if(intent) intent.value=btn.dataset.type;
+            if(category) category.value=btn.dataset.category;
+            if(note){
+                note.value=btn.dataset.text;
+                note.dataset.touched='1';
+                note.focus();
+            }
+        });
+    });
+}
+function renderCoopBoard(){
+    const list=document.getElementById('coopList');
+    const quick=document.getElementById('coopQuick');
+    const assist=document.getElementById('coopAssist');
+    const note=document.getElementById('coopNote');
+    if(!list||!currentFarmer) return;
+    const primary=smartAsk(PD[currentFarmer.province],currentWeather);
+    if(assist) assist.textContent=`${communityAssistCount(currentFarmer.province)} nearby support matches`;
+    if(note&&!note.dataset.touched) note.placeholder=primary.text;
+    if(quick){
+        quick.innerHTML=quickCoopTemplates().map(item=>`
+            <button type="button" class="coop-chip" data-type="${item.type}" data-category="${item.category}" data-text="${esc(item.text)}">
+                ${item.type==='offer'?'Share':'Need'} ${esc(item.category)}
+            </button>
+        `).join('');
+        bindCoopQuickActions();
+    }
+    const posts=visibleCoopPosts();
+    list.innerHTML=posts.length?posts.map(item=>`
+        <div class="coop-item ${item.province===currentFarmer.province?'local':''}">
+            <div class="coop-top">
+                <span class="coop-type ${item.type}">${item.type==='offer'?'Offer':'Need'}</span>
+                <span class="coop-cat">${esc(item.category)}</span>
+                <span class="coop-time">${ago(item.timestamp)}</span>
+            </div>
+            <p>${esc(item.detail)}</p>
+            <div class="coop-meta">
+                <span>${esc(item.farmerName)}</span>
+                <span>${esc(item.province)}</span>
+            </div>
+        </div>
+    `).join(''):`<div class="coop-empty">No exchange posts yet. Use the quick actions above to turn this dashboard into a live support marketplace.</div>`;
+}
+function wireCoopBoard(){
+    const note=document.getElementById('coopNote');
+    const postBtn=document.getElementById('coopPost');
+    if(note) note.addEventListener('input',()=>{note.dataset.touched='1';});
+    if(postBtn){
+        postBtn.addEventListener('click',()=>{
+            if(!currentFarmer) return;
+            const intent=document.getElementById('coopIntent');
+            const category=document.getElementById('coopCategory');
+            const detail=document.getElementById('coopNote');
+            const text=detail?.value.trim();
+            if(!text){alert('Add a short note for the network first.');return}
+            coopPosts.unshift({
+                id:Date.now(),
+                type:intent?.value||'need',
+                category:category?.value||'Transport',
+                detail:text,
+                province:currentFarmer.province,
+                farmerName:currentFarmer.name,
+                timestamp:new Date()
+            });
+            if(detail){
+                detail.value='';
+                detail.dataset.touched='';
+            }
+            renderCoopBoard();
+        });
+    }
+}
+function refreshFeaturePanels(){
+    renderMissionCenter();
+    renderProvincePulse();
+    renderCoopBoard();
+}
+
+// ── ENHANCED genUpdates ──
+function genUpdates(province, info) {
+    const u = [];
+    if (info.soilMoisture < 30) {
+        u.push({text:`🚨 CRITICAL DROUGHT ALERT: Soil moisture critically low at ${info.soilMoisture}% in ${province}.`,sol:`💧 IMMEDIATE ACTION STEPS for ${info.soilMoisture}% soil moisture:\n\n1️⃣ Install drip irrigation immediately — reduces water loss by 40-60%\n2️⃣ Apply 10-15cm layer of organic mulch around all plants\n3️⃣ Water during early morning (4am-7am) or evening (6pm-9pm)\n4️⃣ Apply hydrogel crystals to root zones\n5️⃣ For maize: Switch to DKC 80-12 or PAN 6R-202 drought-tolerant varieties\n6️⃣ Create micro-basins or zai pits around plants\n7️⃣ Reduce planting density by 30%\n8️⃣ Implement conservation tillage\n9️⃣ Install shade cloth (30-40%) to reduce evapotranspiration\n🔟 Collect rainwater using tarpaulins or gutters`});
+    } else if (info.soilMoisture < 45) {
+        u.push({text:`⚠️ WATER STRESS: Soil moisture at ${info.soilMoisture}% in ${province}. Conservation needed.`,sol:`💧 WATER CONSERVATION STEPS:\n\n1️⃣ Apply 5-8cm mulch layer\n2️⃣ Use conservation tillage\n3️⃣ Apply 2-3 tons/ha compost\n4️⃣ Schedule irrigation based on crop growth stage\n5️⃣ Install rainwater harvesting systems\n6️⃣ Repair all irrigation leaks immediately\n7️⃣ Apply liquid seaweed extract to improve drought tolerance\n8️⃣ Consider deficit irrigation — 60-70% of full crop requirement`});
+    }
+    if (info.pestRisk.includes('High') || info.pestRisk.includes('Critical') || info.pestRisk.includes('Severe')) {
+        u.push({text:`🦗 PEST OUTBREAK ALERT: ${info.pestRisk} detected in ${province}.`,sol:`🐛 PEST CONTROL ACTION PLAN:\n\n1️⃣ Apply registered pesticide early morning or late evening\n2️⃣ For Fall Armyworm: Use Emamectin benzoate or Spinetoram\n3️⃣ Install pheromone traps (2-3 per hectare)\n4️⃣ Release Trichogramma wasps or Bacillus thuringiensis\n5️⃣ Remove and destroy affected plant parts\n6️⃣ Intercrop with pest-repelling plants: marigolds, garlic\n7️⃣ Maintain 3-5 day scouting schedule\n8️⃣ Register outbreak with local agricultural extension office`});
+    }
+    if (info.temp > 33) {
+        u.push({text:`🔥 EXTREME HEAT WARNING: Temperature reaching ${info.temp}°C in ${province}.`,sol:`🌡️ HEAT STRESS PROTOCOL:\n\n1️⃣ Install 30-50% shade cloth over sensitive crops\n2️⃣ Increase irrigation by 20-30%, early morning only\n3️⃣ Apply kaolin clay spray to reduce leaf temperature by 4-8°C\n4️⃣ Move livestock to shade during 11am-4pm\n5️⃣ Ensure 50% more clean water for animals\n6️⃣ Reduce fertilizer during heat wave\n7️⃣ Postpone transplanting until below 32°C\n8️⃣ Mist crops lightly during hottest period`});
+    }
+    if (u.length === 0) {
+        u.push({text:`📊 AGRICULTURAL UPDATE: ${province} — Temp: ${info.temp}°C, Soil: ${info.soilMoisture}%. ${info.cropAdvice}`,sol:`🌱 WEEKLY RECOMMENDATIONS:\n\n1️⃣ Scout fields twice weekly — 5 spots, 20 plants each\n2️⃣ Log weather, pest sightings, and inputs in farm diary\n3️⃣ Test soil pH annually — maintain 5.8-6.5\n4️⃣ Check irrigation system for leaks\n5️⃣ Remove weeds before they flower\n6️⃣ Contact local agricultural extension officer for advice`});
+    }
+    return u;
+}
+
+// ── FEED ──
+function addFeed(msg, province, solution=null) {
+    const item = {id:Date.now()+Math.random(), text:msg, province, timestamp:new Date(), solution};
+    activityFeed.unshift(item);
+    if(activityFeed.length>40) activityFeed.pop();
+    if(currentFarmer) pushFeedItem(item);
+    sendSMS(province, msg, solution);
+    refreshFeaturePanels();
+}
+
+function sendSMS(province, msg, solution) {
+    smsSubs.filter(s=>s.province===province&&s.phoneNumber).forEach(sub=>{
+        const f=farmers.find(x=>x.phoneNumber===sub.phoneNumber);
+        if(!f) return;
+        const lang=f.language||'English';
+        const pfx=(TRANS[lang]||TRANS.English).p;
+        let m=`${pfx}: ${msg}`;
+        if(solution) m+=`\n💡 SOLUTION: ${solution.substring(0,140)}...`;
+        const rec={timestamp:new Date(),message:m.substring(0,160),province,language:lang};
+        if(!f.smsHistory) f.smsHistory=[];
+        f.smsHistory.unshift(rec);
+        if(f.smsHistory.length>10) f.smsHistory.pop();
+        if(currentFarmer?.phoneNumber===sub.phoneNumber) refreshSMS();
+    });
+}
+
+function startTimer() {
+    if(timer) clearInterval(timer);
+    timer = setInterval(()=>{
+        if(farmers.filter(f=>f.type==='iot').length===0) return;
+        const pvs=Object.keys(PD), rp=pvs[Math.floor(Math.random()*pvs.length)];
+        const info={...PD[rp]};
+        info.temp=+(info.temp+(Math.random()-0.5)*1.2).toFixed(1);
+        info.soilMoisture=Math.min(85,Math.max(15,Math.floor(info.soilMoisture+(Math.random()-0.5)*4)));
+        if(info.soilMoisture>70&&info.temp>26) info.pestRisk="Critical - Fungal outbreak";
+        else if(info.soilMoisture<30) info.pestRisk="High - Stress-related pest pressure";
+        else if(info.temp>32) info.pestRisk="High - Heat stress alert";
+        PD[rp]=info;
+        const us=genUpdates(rp,info), pick=us[Math.floor(Math.random()*us.length)];
+        addFeed(pick.text, rp, pick.sol);
+        if(currentFarmer&&currentFarmer.province===rp) refreshMetrics();
+        refreshStatusBar();
+        refreshFeaturePanels();
+    }, 14000);
+}
+
+// ── DOM UPDATES ──
+function refreshMetrics() {
+    if(!currentFarmer) return;
+    const e=PD[currentFarmer.province];
+    const [mc,ml]=moisSt(e.soilMoisture), [tc,tl]=tempSt(e.temp);
+    const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v};
+    const setCl=(id,v,c)=>{const el=document.getElementById(id);if(el){el.textContent=v;el.className=`ms ${c}`}};
+    set('m-temp',e.temp); setCl('m-temp-st',tl,tc);
+    set('m-mois',e.soilMoisture); setCl('m-mois-st',ml,mc);
+    const pe=document.getElementById('m-pest');
+    if(pe){pe.textContent=e.pestRisk;pe.className=pestCl(e.pestRisk)}
+    set('m-sol',e.solution);
+    refreshFeaturePanels();
+}
+
+function refreshStatusBar() {
+    const e1=document.getElementById('sb-iot'); if(e1) e1.textContent=farmers.filter(f=>f.type==='iot').length;
+    const e2=document.getElementById('sb-feed'); if(e2) e2.textContent=activityFeed.length;
+}
+
+function refreshSMS() {
+    const list=document.getElementById('smsHistList');
+    if(!list||!currentFarmer?.smsHistory) return;
+    list.innerHTML = currentFarmer.smsHistory.slice(0,5).map(s=>`
+        <div class="shi"><div class="st">${new Date(s.timestamp).toLocaleString()}</div><div class="sm">${esc(s.message)}</div></div>
+    `).join('') || '<div class="es">No SMS alerts yet.</div>';
+}
+
+function pushFeedItem(item) {
+    const fl=document.getElementById('feedList');
+    if(!fl) return;
+    if(feedFilter!=='all'&&item.province!==feedFilter) return;
+    const solId=`fs-${item.id.toString().replace('.','_')}`;
+    const el=document.createElement('div');
+    el.className=`fi ${feedCl(item.text)} new`;
+    el.innerHTML=`
+        <div class="fp"><span class="fpt">${item.province}</span><span class="ft">${ts(item.timestamp)}</span></div>
+        <div class="ftx">${esc(item.text)}</div>
+        ${item.solution?`<div class="fsc" onclick="document.getElementById('${solId}').classList.toggle('on')"><i class="fas fa-lightbulb"></i> View Solution</div><div class="fse" id="${solId}">${esc(item.solution)}</div>`:''}
+    `;
+    fl.prepend(el);
+    while(fl.children.length>12) fl.removeChild(fl.lastChild);
+}
+
+function pushCommMsg(msg) {
+    const wrap=document.getElementById('commWrap');
+    if(!wrap) return;
+    const es=wrap.querySelector('.es'); if(es) es.remove();
+    const el=document.createElement('div');
+    el.className=`cmsg ${msg.farmerName===currentFarmer?.name?'me':'them'}`;
+    el.innerHTML=`<div class="mm">${msg.farmerName===currentFarmer?.name?'👤 You':'👨‍🌾 '+esc(msg.farmerName)+' · '+(msg.province||'')} · ${ts(msg.timestamp)}</div>${esc(msg.message)}`;
+    wrap.appendChild(el);
+    wrap.scrollTop=wrap.scrollHeight;
+}
+
+// ── WEATHER CARD LOADER ──
+async function loadWeatherCard() {
+    const card = document.getElementById('weatherCard');
+    if (!card) return;
+
+    const weather = await fetchWeather(currentFarmer.province);
+    currentWeather = weather;
+
+    if (!weather) {
+        card.querySelector('#weatherContent').innerHTML = `
+            <div class="wx-error">
+                <i class="fas fa-exclamation-triangle" style="font-size:1.4rem;margin-bottom:8px;display:block"></i>
+                Unable to load live weather data.<br>
+                <small>Check your connection and try again.</small>
+            </div>`;
+        const btn = document.getElementById('irrBtn');
+        if (btn) { btn.disabled = true; btn.title = 'Weather data unavailable'; }
+        refreshFeaturePanels();
+        return;
+    }
+
+    const emoji = WX_EMOJI[weather.condition] || '🌤️';
+    const [humClass] = weather.humidity > 70 ? ['wn'] : weather.humidity < 30 ? ['dn'] : ['ok'];
+
+    card.querySelector('#weatherContent').innerHTML = `
+        <div class="wx-main">
+            <div class="wx-icon">${emoji}</div>
+            <div>
+                <div class="wx-temp">${weather.temp}<span class="wx-unit">°C</span></div>
+                <div class="wx-desc">${weather.description}</div>
+                <div class="wx-city">📍 ${weather.city}, ${currentFarmer.province}</div>
+            </div>
+        </div>
+        <div class="wx-stats">
+            <div class="wx-stat">
+                <i class="fas fa-tint"></i>
+                <div>
+                    <div class="wx-stat-v">${weather.humidity}%</div>
+                    <div class="wx-stat-l">Humidity</div>
+                </div>
+            </div>
+            <div class="wx-stat">
+                <i class="fas fa-wind"></i>
+                <div>
+                    <div class="wx-stat-v">${weather.windSpeed} km/h</div>
+                    <div class="wx-stat-l">Wind ${weather.windDir ? windDir(weather.windDir) : ''}</div>
+                </div>
+            </div>
+            <div class="wx-stat">
+                <i class="fas fa-thermometer-half"></i>
+                <div>
+                    <div class="wx-stat-v">${weather.feelsLike}°C</div>
+                    <div class="wx-stat-l">Feels Like</div>
+                </div>
+            </div>
+            <div class="wx-stat">
+                <i class="fas fa-eye"></i>
+                <div>
+                    <div class="wx-stat-v">${weather.visibility != null ? weather.visibility + 'km' : 'N/A'}</div>
+                    <div class="wx-stat-l">Visibility</div>
+                </div>
+            </div>
+        </div>
+    `;
+
+    // Enable irrigation button
+    const btn = document.getElementById('irrBtn');
+    if (btn) btn.disabled = false;
+
+    // Update the card header
+    const ch = card.querySelector('.ch h3');
+    if (ch) ch.textContent = `${weather.city} Live Weather`;
+    refreshFeaturePanels();
+}
+
+// ── IRRIGATION MODAL ──
+function openIrrigationModal() {
+    if (!currentWeather) { alert('Weather data not loaded yet. Please wait a moment and try again.'); return; }
+
+    // Remove existing modal if any
+    const existing = document.getElementById('irrModal');
+    if (existing) existing.remove();
+
+    const wxEmoji = WX_EMOJI[currentWeather.condition] || '🌤️';
+
+    const modal = document.createElement('div');
+    modal.className = 'irr-overlay';
+    modal.id = 'irrModal';
+    modal.innerHTML = `
+        <div class="irr-panel">
+            <div class="irr-head">
+                <div class="irr-head-icon">💧</div>
+                <div class="irr-head-txt">
+                    <h2>AI Irrigation Plan — ${currentFarmer.province}</h2>
+                    <small>Generated by Gemini AI • Based on live weather • Tailored for ${esc(currentFarmer.crops)}</small>
+                </div>
+                <button class="irr-close" onclick="closeIrrigationModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="irr-wx-strip">
+                <div class="irr-wx-item">${wxEmoji} <strong>${currentWeather.temp}°C</strong> ${currentWeather.description}</div>
+                <div class="irr-wx-item"><i class="fas fa-tint"></i> <strong>${currentWeather.humidity}%</strong> humidity</div>
+                <div class="irr-wx-item"><i class="fas fa-wind"></i> <strong>${currentWeather.windSpeed} km/h</strong> wind</div>
+                <div class="irr-wx-item">📍 <strong>${currentWeather.city}</strong></div>
+            </div>
+            <div class="irr-body">
+                <div class="irr-loading" id="irrLoading">
+                    <div class="irr-spinner"></div>
+                    <p>Gemini AI is analysing your weather conditions<br>and generating a personalised 7-day irrigation plan…</p>
+                </div>
+                <div class="irr-grid" id="irrGrid" style="display:none"></div>
+            </div>
+            <div class="irr-footer">
+                <small>⚡ Powered by Gemini AI • Weather from OpenWeatherMap • Adjust based on your soil type and actual conditions</small>
+                <button class="irr-done-btn" onclick="closeIrrigationModal()">Done</button>
+            </div>
+        </div>
+    `;
+    document.body.appendChild(modal);
+
+    // Fetch plan
+    generateIrrigationPlan(currentFarmer.crops, currentFarmer.province, currentWeather)
+        .then(plan => renderIrrigationPlan(plan))
+        .catch(err => {
+            console.error('Irrigation plan error:', err);
+            document.getElementById('irrLoading').innerHTML = `
+                <div style="text-align:center;padding:20px;color:#dc2626">
+                    <i class="fas fa-exclamation-triangle" style="font-size:2rem;margin-bottom:10px;display:block"></i>
+                    <strong>Unable to generate plan</strong><br>
+                    <small style="color:var(--text-muted)">Please check your API key and internet connection.</small>
+                </div>`;
+        });
+}
+
+function renderIrrigationPlan(plan) {
+    const loading = document.getElementById('irrLoading');
+    const grid = document.getElementById('irrGrid');
+    if (!loading || !grid) return;
+
+    loading.style.display = 'none';
+    grid.style.display = 'flex';
+
+    const DAYS = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+
+    grid.innerHTML = plan.map((item, i) => {
+        // Parse day label
+        const dayLabel = item.day || `Day ${i+1}`;
+        const dayShort = DAYS[i] || `D${i+1}`;
+        const dayNum = i + 1;
+
+        return `
+        <div class="irr-day">
+            <div class="irr-day-badge">
+                <div class="dn">${esc(dayShort)}</div>
+                <div class="dd">${dayNum}</div>
+            </div>
+            <div class="irr-day-content">
+                <h4>${esc(item.action)}</h4>
+                ${item.tip ? `<div class="tip">💡 ${esc(item.tip)}</div>` : ''}
+            </div>
+            <div class="irr-day-meta">
+                ${item.time ? `<span class="irr-chip time"><i class="fas fa-clock"></i> ${esc(item.time)}</span>` : ''}
+                ${item.duration ? `<span class="irr-chip dur"><i class="fas fa-hourglass-half"></i> ${esc(item.duration)}</span>` : ''}
+                ${item.amount ? `<span class="irr-chip amt">💧 ${esc(item.amount)}</span>` : ''}
+            </div>
+        </div>`;
+    }).join('');
+}
+
+function closeIrrigationModal() {
+    const modal = document.getElementById('irrModal');
+    if (modal) {
+        modal.style.opacity = '0';
+        modal.style.transition = 'opacity 0.2s';
+        setTimeout(() => modal.remove(), 200);
+    }
+}
+
+// ── REGISTER ──
+function register(name,type,crops,province,phone,smsOn,lang) {
+    const id=Date.now();
+    const f={id,name:name.trim(),type,crops,province,phoneNumber:smsOn?phone:null,receiveSMS:smsOn,language:lang,smsHistory:[],createdAt:new Date()};
+    farmers.push(f); currentFarmer=f;
+    botHistory = []; // Reset chat history on new login
+    if(smsOn&&phone){
+        smsSubs.push({phoneNumber:phone,province,farmerId:id,name,language:lang});
+        const wm=`${(TRANS[lang]||TRANS.English).p}: Welcome ${name}! Receiving real-time solutions for ${province} in ${lang}.`;
+        f.smsHistory=[{timestamp:new Date(),message:wm,province,language:lang}];
+    }
+    addFeed(type==='iot'?`🌱 New IoT sensor activated in ${province}. Real-time data sharing active.`:`👨‍🌾 New farmer joined from ${province} — receiving solution-oriented updates.`, province, "Welcome to Harvest Nation!");
+    buildDashboard();
+}
+
+function logout() {
+    if(timer) clearInterval(timer);
+    currentFarmer=null; currentWeather=null; botHistory=[];
+    document.getElementById('fab').style.display='none';
+    document.getElementById('botPanel').classList.remove('on');
+    startTimer(); buildOnboarding();
+}
+
+// ── ONBOARDING ──
+function buildOnboarding() {
+    document.getElementById('app').innerHTML=`
+    <div class="ob-overlay">
+        <div class="ob-bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+        <div class="ob-layout">
+            <div class="ob-hero">
+                <div class="logo-mark"><div class="dot"></div> Harvest Nation — Live Network</div>
+                <h1>Smart farming,<br><span>real solutions,</span><br>zero delay.</h1>
+                <p>Connecting South Africa's farmers with real-time IoT intelligence, instant action plans, and cutting-edge agricultural technology — accessible to every farmer, from smallholder to commercial.</p>
+                <div class="pillars">
+                    <div class="pillar"><div class="p-icon">📡</div><div><h4>Real-Time IoT Updates</h4><p>Live sensor data from fields across all 9 provinces, updated every few minutes.</p></div></div>
+                    <div class="pillar"><div class="p-icon">🤖</div><div><h4>Gemini AI AgriBot</h4><p>Real AI answers to your farming questions, powered by Google Gemini.</p></div></div>
+                    <div class="pillar"><div class="p-icon">🌧️</div><div><h4>Live Weather + Irrigation AI</h4><p>Real-time forecast + AI-generated 7-day irrigation plans for your crops.</p></div></div>
+                    <div class="pillar"><div class="p-icon">🌍</div><div><h4>Accessible for All Farmers</h4><p>Multi-language SMS in English, isiZulu, Afrikaans & isiXhosa. No smartphone required.</p></div></div>
+                    <div class="pillar"><div class="p-icon"><i class="fas fa-compass"></i></div><div><h4>Mission Control Layer</h4><p>A resilience score, 72-hour outlook, and action-first playbook turn data into a farmer-ready operating system.</p></div></div>
+                    <div class="pillar"><div class="p-icon"><i class="fas fa-handshake-angle"></i></div><div><h4>Mutual Aid Exchange</h4><p>Farmers can request sprayers, water, transport, or cold-room space through one live cooperative response board.</p></div></div>
+                </div>
+            </div>
+            <div class="ob-card">
+                <h2>Join Harvest Nation</h2>
+                <p class="sub">Set up your farmer profile to get started</p>
+                <div class="fg"><label>Full name</label><input type="text" id="oName" placeholder="e.g., Thabo Nkosi" /></div>
+                <div class="fg"><label>Province / Region</label>
+                    <select id="oProv">
+                        <option value="Limpopo">Limpopo</option>
+                        <option value="Mpumalanga">Mpumalanga</option>
+                        <option value="Gauteng">Gauteng</option>
+                        <option value="KwaZulu-Natal">KwaZulu-Natal</option>
+                        <option value="Western Cape">Western Cape</option>
+                        <option value="Eastern Cape">Eastern Cape</option>
+                        <option value="Free State">Free State</option>
+                        <option value="Northern Cape">Northern Cape</option>
+                        <option value="North West">North West</option>
+                    </select>
+                </div>
+                <div class="fg"><label>Main crops / livestock</label><input type="text" id="oCrops" placeholder="e.g., Maize, Sunflower, Cattle" /></div>
+                <div class="fg"><label>Farmer type</label>
+                    <div class="rg">
+                        <div class="ro"><input type="radio" name="ft" id="ftIot" value="iot" checked><label for="ftIot">📡 IoT-Enabled</label></div>
+                        <div class="ro"><input type="radio" name="ft" id="ftNon" value="non-iot"><label for="ftNon">📱 Non-IoT</label></div>
+                    </div>
+                </div>
+                <div class="fg"><label>SMS language preference</label>
+                    <select id="oLang"><option value="English">English</option><option value="Zulu">isiZulu</option><option value="Afrikaans">Afrikaans</option><option value="Xhosa">isiXhosa</option></select>
+                </div>
+                <div class="sms-box">
+                    <div class="sms-row">
+                        <label class="tog"><input type="checkbox" id="oSms"><div class="trk"></div></label>
+                        <span class="sms-lbl">📱 Receive SMS solutions for my area</span>
+                    </div>
+                    <div id="oPhiWrap" class="phi">
+                        <input type="tel" id="oPhi" placeholder="+27 XX XXX XXXX" style="margin-top:10px;" />
+                        <small style="color:var(--text-muted);display:block;margin-top:5px;font-size:0.72rem;">South African mobile number (+27)</small>
+                    </div>
+                </div>
+                <button class="pbtn" id="oJoin">Join Harvest Nation <span class="arr">→</span></button>
+                <p style="margin-top:14px;font-size:0.7rem;text-align:center;color:var(--text-muted);">IoT farmers share sensor data. All farmers receive AI-powered, solution-first alerts.</p>
+            </div>
+        </div>
+    </div>`;
+
+    document.getElementById('oSms').addEventListener('change',e=>{
+        document.getElementById('oPhiWrap').classList.toggle('on',e.target.checked);
+    });
+    document.getElementById('oJoin').addEventListener('click',()=>{
+        const name=document.getElementById('oName').value.trim();
+        const prov=document.getElementById('oProv').value;
+        const crops=document.getElementById('oCrops').value.trim();
+        const type=document.querySelector('input[name="ft"]:checked').value;
+        const smsOn=document.getElementById('oSms').checked;
+        const phone=smsOn?document.getElementById('oPhi').value.trim():null;
+        const lang=document.getElementById('oLang').value;
+        if(!name||!crops){alert('Please fill in all required fields.');return}
+        if(smsOn&&(!phone||phone.length<10)){alert('Please enter a valid South African phone number.');return}
+        register(name,type,crops,prov,phone,smsOn,lang);
+    });
+}
+
+// ── DASHBOARD ──
+function buildDashboard() {
+    if(!currentFarmer) return;
+    const env=PD[currentFarmer.province];
+    const pvs=Object.keys(PD);
+    const iotAll=farmers.filter(f=>f.type==='iot');
+    const iotLocal=iotAll.filter(f=>f.province===currentFarmer.province);
+    const nonLocal=farmers.filter(f=>f.type==='non-iot'&&f.province===currentFarmer.province);
+    const [mc,ml]=moisSt(env.soilMoisture), [tc,tl]=tempSt(env.temp);
+    const visF=(feedFilter==='all'?activityFeed:activityFeed.filter(f=>f.province===feedFilter)).slice(0,12);
+
+    document.getElementById('app').innerHTML=`
+    <div class="aw">
+        <div class="hdr">
+            <div class="lgr">
+                <div class="l-icon">🌾</div>
+                <div class="l-text"><h1>Harvest Nation</h1><p>Solutions-First Smart Farming Network</p></div>
+            </div>
+            <div class="hdr-r">
+                <div class="fbadge">
+                    <span>👤</span>
+                    <div><div class="nm">${esc(currentFarmer.name)}</div><div class="pt">📍 ${currentFarmer.province}</div></div>
+                </div>
+                <span class="pill ${currentFarmer.type==='iot'?'p-iot':'p-non'}">${currentFarmer.type==='iot'?'📡 Data Provider':'📱 Beneficiary'}</span>
+                ${currentFarmer.receiveSMS?`<span class="pill p-sms">📱 SMS ${currentFarmer.language}</span>`:''}
+                <button class="btn-out" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Switch</button>
+            </div>
+        </div>
+
+        <div class="sb">
+            <div class="si"><div class="sdot"></div> <strong id="sb-iot">${iotAll.length}</strong> IoT sensors active</div>
+            <div class="sdiv"></div>
+            <div class="si">📡 Live data streaming</div>
+            <div class="sdiv"></div>
+            <div class="si">🌍 <strong>${pvs.length}</strong> provinces monitored</div>
+            <div class="sdiv"></div>
+            <div class="si">📋 <strong id="sb-feed">${activityFeed.length}</strong> updates today</div>
+        </div>
+
+        <div class="dg">
+
+            <!-- COMMAND CENTER -->
+            <div class="card c8 mission-card">
+                <div class="clbl">Farm Mission Control</div>
+                <div class="ch"><div class="ci m"><i class="fas fa-compass"></i></div><h3>${currentFarmer.province} Autopilot</h3></div>
+                <div id="missionCenter"></div>
+            </div>
+
+            <!-- COOP EXCHANGE -->
+            <div class="card c4 coop-card">
+                <div class="clbl">Collective Response</div>
+                <div class="ch"><div class="ci e"><i class="fas fa-handshake-angle"></i></div><h3>Co-op Exchange Board</h3></div>
+                <div class="coop-callout">
+                    <strong id="coopAssist">0 nearby support matches</strong>
+                    <span>Turn alerts into action by requesting or sharing equipment, transport, water, or field support with your network.</span>
+                </div>
+                <div class="coop-form">
+                    <div class="coop-row">
+                        <select id="coopIntent" class="coop-sel">
+                            <option value="need">Need support</option>
+                            <option value="offer">I can share</option>
+                        </select>
+                        <select id="coopCategory" class="coop-sel">
+                            ${COOP_CATEGORIES.map(cat=>`<option value="${cat}">${cat}</option>`).join('')}
+                        </select>
+                    </div>
+                    <input type="text" id="coopNote" class="coop-input" placeholder="Describe what you need or can share..." />
+                    <button type="button" class="coop-btn" id="coopPost"><i class="fas fa-bullhorn"></i> Post to network</button>
+                </div>
+                <div class="coop-quick" id="coopQuick"></div>
+                <div class="coop-list" id="coopList"></div>
+            </div>
+
+            <!-- PROVINCE PULSE -->
+            <div class="card c12 pulse-card">
+                <div class="clbl">Regional Pulse</div>
+                <div class="ch"><div class="ci h"><i class="fas fa-wave-square"></i></div><h3>Province Resilience Radar</h3></div>
+                <div class="pulse-meta" id="pulseMeta"></div>
+                <div class="pulse-grid" id="pulseGrid"></div>
+            </div>
+
+            <!-- IOT CONDITIONS -->
+            <div class="card c4">
+                <div class="clbl">IoT Sensor Data</div>
+                <div class="ch"><div class="ci g"><i class="fas fa-microchip"></i></div><h3>${currentFarmer.province}</h3></div>
+                <div class="mg">
+                    <div class="mt">
+                        <div class="ml">Temperature</div>
+                        <div class="mv"><span id="m-temp">${env.temp}</span><span class="mu"> °C</span></div>
+                        <div class="ms ${tc}" id="m-temp-st">${tl}</div>
+                    </div>
+                    <div class="mt">
+                        <div class="ml">Soil Moisture</div>
+                        <div class="mv"><span id="m-mois">${env.soilMoisture}</span><span class="mu">%</span></div>
+                        <div class="ms ${mc}" id="m-mois-st">${ml}</div>
+                    </div>
+                    <div class="mt" style="grid-column:span 2">
+                        <div class="ml">Pest Risk Level</div>
+                        <div style="font-size:0.88rem;font-weight:600;margin-top:2px" class="${pestCl(env.pestRisk)}" id="m-pest">${env.pestRisk}</div>
+                    </div>
+                    <div class="mt" style="grid-column:span 2">
+                        <div class="ml">Rainfall Advisory</div>
+                        <div style="font-size:0.85rem;font-weight:500;margin-top:2px;color:var(--text-secondary)">${env.rainfallAlert}</div>
+                    </div>
+                </div>
+                <div class="sol-banner">
+                    <div class="sl">⚡ Immediate Action Plan</div>
+                    <p id="m-sol">${env.solution}</p>
+                </div>
+            </div>
+
+            <!-- LIVE FEED -->
+            <div class="card c8">
+                <div class="clbl">Real-Time Updates</div>
+                <div class="ch"><div class="ci o"><i class="fas fa-satellite-dish"></i></div><h3>Live Area Updates & Solutions</h3></div>
+                <div class="fb">
+                    <select class="fs" id="feedFilter">
+                        <option value="all">🌍 All Provinces</option>
+                        ${pvs.map(p=>`<option value="${p}" ${feedFilter===p?'selected':''}>${p}</option>`).join('')}
+                    </select>
+                </div>
+                <div class="fl" id="feedList">
+                    ${visF.map(feed=>{
+                        const sid=`fs-${feed.id.toString().replace('.','_')}`;
+                        return `<div class="fi ${feedCl(feed.text)}">
+                            <div class="fp"><span class="fpt">${feed.province}</span><span class="ft">${ts(feed.timestamp)}</span></div>
+                            <div class="ftx">${esc(feed.text)}</div>
+                            ${feed.solution?`<div class="fsc" onclick="document.getElementById('${sid}').classList.toggle('on')"><i class="fas fa-lightbulb"></i> View Solution</div><div class="fse" id="${sid}">${esc(feed.solution)}</div>`:''}
+                        </div>`;
+                    }).join('')}
+                    ${visF.length===0?'<div class="es">📡 Waiting for live updates...</div>':''}
+                </div>
+            </div>
+
+            <!-- LIVE WEATHER + IRRIGATION -->
+            <div class="card c4" id="weatherCard">
+                <div class="clbl">Live Weather Forecast</div>
+                <div class="ch"><div class="ci sky"><i class="fas fa-cloud-sun"></i></div><h3>Loading weather…</h3></div>
+                <div id="weatherContent">
+                    <div class="wx-loading"><div class="wx-spinner"></div> Fetching live weather…</div>
+                </div>
+                <button class="irr-btn" id="irrBtn" disabled onclick="openIrrigationModal()" style="margin-top:14px">
+                    <i class="fas fa-tint"></i> Generate Irrigation Plan
+                </button>
+                <div style="margin-top:8px;font-size:0.68rem;color:var(--text-muted);text-align:center">
+                    ✨ AI-powered • Uses live weather + your crops
+                </div>
+            </div>
+
+            <!-- COMMUNITY CHAT -->
+            <div class="card c4">
+                <div class="clbl">Farmer Community</div>
+                <div class="ch"><div class="ci p"><i class="fas fa-users"></i></div><h3>Community Chat</h3></div>
+                <div class="cm-wrap" id="commWrap">
+                    ${commMsgs.length===0?'<div class="es">💬 Be the first to share farming tips with the community!</div>':
+                        commMsgs.map(m=>`
+                        <div class="cmsg ${m.farmerName===currentFarmer.name?'me':'them'}">
+                            <div class="mm">${m.farmerName===currentFarmer.name?'👤 You':'👨‍🌾 '+esc(m.farmerName)+' · '+(m.province||'')} · ${ts(m.timestamp)}</div>
+                            ${esc(m.message)}
+                        </div>`).join('')}
+                </div>
+                <div class="ci-row">
+                    <input type="text" id="commInput" class="ci-inp" placeholder="Share tips or ask the community..." />
+                    <button id="commSend" class="ci-snd"><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </div>
+
+            <!-- SMS -->
+            <div class="card c4">
+                <div class="clbl">SMS Alerts</div>
+                <div class="ch"><div class="ci b"><i class="fas fa-sms"></i></div><h3>My SMS Solutions</h3></div>
+                ${currentFarmer.receiveSMS?`
+                    <div class="sb2">
+                        <div class="si2">📱</div>
+                        <div class="si3"><h4>Active — ${currentFarmer.province} Alerts</h4><small>📞 ${currentFarmer.phoneNumber} · ${currentFarmer.language}</small></div>
+                    </div>
+                    <div class="clbl" style="margin-bottom:8px">Change SMS language</div>
+                    <div class="ls">
+                        ${Object.keys(TRANS).map(l=>`<button class="lb ${currentFarmer.language===l?'on':''}" data-lang="${l}">${l}</button>`).join('')}
+                    </div>
+                    <div class="div"></div>
+                    <div class="clbl">Recent SMS alerts</div>
+                    <div class="shl" id="smsHistList">
+                        ${currentFarmer.smsHistory&&currentFarmer.smsHistory.length>0
+                            ?currentFarmer.smsHistory.slice(0,5).map(s=>`<div class="shi"><div class="st">${new Date(s.timestamp).toLocaleString()}</div><div class="sm">${esc(s.message)}</div></div>`).join('')
+                            :'<div class="es">No SMS alerts yet.</div>'}
+                    </div>
+                `:`
+                    <div class="sol-banner">
+                        <div class="sl">SMS not activated</div>
+                        <p>Switch your profile to enable SMS solutions delivered to your phone in your preferred language — even without internet access.</p>
+                    </div>
+                `}
+            </div>
+
+      
+
+        </div>
+        <footer>
+            <span>🌾 Harvest Nation</span><span class="ds">•</span>
+            <span>Solutions-First Agriculture</span><span class="ds">•</span>
+            <span>Gemini AI Powered</span><span class="ds">•</span>
+            <span>Live Weather Forecasts</span><span class="ds">•</span>
+            <span>Multi-language SMS delivery</span>
+        </footer>
+    </div>`;
+
+    // Show FAB
+    document.getElementById('fab').style.display='flex';
+
+    // Load live weather in background
+    refreshFeaturePanels();
+    wireCoopBoard();
+    loadWeatherCard();
+
+    // Events
+    document.getElementById('logoutBtn').addEventListener('click',logout);
+
+    document.getElementById('feedFilter').addEventListener('change',e=>{
+        feedFilter=e.target.value;
+        const fl=document.getElementById('feedList');
+        if(!fl) return;
+        const vis=(feedFilter==='all'?activityFeed:activityFeed.filter(f=>f.province===feedFilter)).slice(0,12);
+        fl.innerHTML=vis.map(feed=>{
+            const sid=`fs-${feed.id.toString().replace('.','_')}`;
+            return `<div class="fi ${feedCl(feed.text)}">
+                <div class="fp"><span class="fpt">${feed.province}</span><span class="ft">${ts(feed.timestamp)}</span></div>
+                <div class="ftx">${esc(feed.text)}</div>
+                ${feed.solution?`<div class="fsc" onclick="document.getElementById('${sid}').classList.toggle('on')"><i class="fas fa-lightbulb"></i> View Solution</div><div class="fse" id="${sid}">${esc(feed.solution)}</div>`:''}
+            </div>`;
+        }).join('')||'<div class="es">📡 No updates for this province yet.</div>';
+    });
+
+    const doComm=()=>{
+        const inp=document.getElementById('commInput');
+        const msg=inp?.value.trim(); if(!msg) return;
+        inp.value='';
+        const m={id:Date.now(),message:msg,farmerName:currentFarmer.name,timestamp:new Date(),province:currentFarmer.province};
+        commMsgs.push(m); pushCommMsg(m);
+    };
+    document.getElementById('commSend').addEventListener('click',doComm);
+    document.getElementById('commInput').addEventListener('keypress',e=>{if(e.key==='Enter')doComm()});
+
+    document.querySelectorAll('.lb').forEach(b=>{
+        b.addEventListener('click',()=>{
+            if(!currentFarmer?.receiveSMS) return;
+            currentFarmer.language=b.dataset.lang;
+            const sub=smsSubs.find(s=>s.farmerId===currentFarmer.id);
+            if(sub) sub.language=b.dataset.lang;
+            document.querySelectorAll('.lb').forEach(x=>x.classList.toggle('on',x.dataset.lang===b.dataset.lang));
+            renderMissionCenter();
+        });
+    });
+
+    const cw=document.getElementById('commWrap');
+    if(cw) cw.scrollTop=cw.scrollHeight;
+}
+
+// ── AGRIBOT — GEMINI-POWERED ──
+function addBotMsg(text, isUser) {
+    const c = document.getElementById('bpMsgs');
+    if (!c) return;
+    const el = document.createElement('div');
+    el.className = `bm ${isUser ? 'usr' : 'bot'}`;
+    // Convert markdown bold and newlines
+    const formatted = esc(text)
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\n/g, '<br>');
+    el.innerHTML = `<div class="bmt">${isUser ? '👤 You' : '🤖 AgriBot'}</div>${formatted}`;
+    c.appendChild(el);
+    c.scrollTop = c.scrollHeight;
+    return el;
+}
+
+function addTypingIndicator() {
+    const c = document.getElementById('bpMsgs');
+    if (!c) return null;
+    const el = document.createElement('div');
+    el.className = 'bm bot typing-msg';
+    el.id = 'bot-typing';
+    el.innerHTML = `<div class="bmt">🤖 AgriBot</div>
+        <span class="typing-dot"></span>
+        <span class="typing-dot"></span>
+        <span class="typing-dot"></span>`;
+    c.appendChild(el);
+    c.scrollTop = c.scrollHeight;
+    return el;
+}
+
+const doBotSend = async () => {
+    const inp = document.getElementById('bpInput');
+    const msg = inp?.value.trim();
+    if (!msg) return;
+    inp.value = '';
+    inp.disabled = true;
+
+    addBotMsg(msg, true);
+
+    // Build farmer context
+    const farmerCtx = currentFarmer || {
+        name: 'Farmer', province: 'South Africa',
+        crops: 'various crops', type: 'non-iot'
+    };
+
+    const typing = addTypingIndicator();
+
+    try {
+        const reply = await geminiChat(msg, botHistory, farmerCtx);
+
+        // Store in history for context
+        botHistory.push({ role: 'user', text: msg });
+        botHistory.push({ role: 'model', text: reply });
+        // Keep last 10 turns (20 messages) to avoid token overload
+        if (botHistory.length > 20) botHistory.splice(0, 2);
+
+        const typingEl = document.getElementById('bot-typing');
+        if (typingEl) typingEl.remove();
+        addBotMsg(reply, false);
+
+    } catch (err) {
+        console.error('AgriBot error:', err);
+        const typingEl = document.getElementById('bot-typing');
+        if (typingEl) typingEl.remove();
+        addBotMsg("⚠️ I'm having trouble connecting right now. Please check your internet connection and try again in a moment.", false);
+    } finally {
+        if (inp) inp.disabled = false;
+        inp?.focus();
+    }
+};
+
+// ── CHATBOT PANEL EVENTS ──
+document.getElementById('fab').addEventListener('click', () =>
+    document.getElementById('botPanel').classList.toggle('on')
+);
+document.getElementById('bpClose').addEventListener('click', () =>
+    document.getElementById('botPanel').classList.remove('on')
+);
+document.getElementById('bpSend').addEventListener('click', doBotSend);
+document.getElementById('bpInput').addEventListener('keypress', e => {
+    if (e.key === 'Enter') doBotSend();
+});
+
+document.querySelectorAll('.bc').forEach(c => {
+    c.addEventListener('click', () => {
+        document.getElementById('botPanel').classList.add('on');
+        // Small delay so panel animation plays
+        setTimeout(() => {
+            const fakeInp = document.getElementById('bpInput');
+            if (fakeInp) {
+                fakeInp.value = c.dataset.q;
+                doBotSend();
+            }
+        }, 100);
+    });
+});
+
+// ── INIT ──
+(function init(){
+    farmers.push(
+        {id:1001,name:"Thabo Nkosi",type:"iot",crops:"Maize, Sunflower",province:"Mpumalanga",phoneNumber:"+27721234567",receiveSMS:true,language:"English",smsHistory:[],createdAt:new Date()},
+        {id:1002,name:"Maria van der Merwe",type:"iot",crops:"Wine Grapes",province:"Western Cape",phoneNumber:null,receiveSMS:false,language:"Afrikaans",smsHistory:[],createdAt:new Date()},
+        {id:1003,name:"Sipho Dlamini",type:"non-iot",crops:"Vegetables",province:"KwaZulu-Natal",phoneNumber:"+27763458921",receiveSMS:true,language:"Zulu",smsHistory:[],createdAt:new Date()}
+    );
+    smsSubs.push(
+        {phoneNumber:"+27721234567",province:"Mpumalanga",farmerId:1001,name:"Thabo Nkosi",language:"English"},
+        {phoneNumber:"+27763458921",province:"KwaZulu-Natal",farmerId:1003,name:"Sipho Dlamini",language:"Zulu"}
+    );
+    commMsgs=[
+        {id:1,message:"Used the fall armyworm solution from the dashboard — saved my entire maize crop this season!",farmerName:"Thabo Nkosi",timestamp:new Date(Date.now()-7200000),province:"Mpumalanga"},
+        {id:2,message:"The SMS drought alerts helped me adjust irrigation two days before it became critical. This platform is a game changer.",farmerName:"Sipho Dlamini",timestamp:new Date(Date.now()-3600000),province:"KwaZulu-Natal"}
+    ];
+    activityFeed=[
+        {id:1,text:"🌾 Harvest Nation network active — connecting farmers across 9 provinces with solution-first alerts",province:"National",timestamp:new Date(Date.now()-3600000),solution:"Welcome to solution-oriented farming!"},
+        {id:2,text:"📡 IoT sensors detecting early pest pressure in Free State maize fields",province:"Free State",timestamp:new Date(Date.now()-1800000),solution:PD["Free State"].solution},
+        {id:3,text:"🚜 Harvest Nation intelligence platform operational — real-time data flowing from all provinces",province:"National",timestamp:new Date(Date.now()-900000),solution:"Get actionable advice in your preferred language"}
+    ];
+    coopPosts=[
+        {id:1,type:'offer',category:'Transport',detail:'Can combine tomorrow morning input pickups for farms around Nelspruit and White River.',province:'Mpumalanga',farmerName:'Thabo Nkosi',timestamp:new Date(Date.now()-5400000)},
+        {id:2,type:'need',category:'Water tanker',detail:'Looking for a shared tanker run before sunrise while drought pressure stays high.',province:'Limpopo',farmerName:'Mpho Ramela',timestamp:new Date(Date.now()-4100000)},
+        {id:3,type:'offer',category:'Boom sprayer',detail:'Sprayer available for coordinated pest control windows if two nearby farms align timing.',province:'Free State',farmerName:'Johan Smit',timestamp:new Date(Date.now()-2600000)},
+        {id:4,type:'offer',category:'Cold room',detail:'Short cold-room space open for same-day produce cooling after harvest.',province:'Western Cape',farmerName:'Maria van der Merwe',timestamp:new Date(Date.now()-1900000)}
+    ];
+    startTimer();
+    buildOnboarding();
+})();
+</script>
+</body>
+</html>
